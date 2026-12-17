@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth scroll-pt-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal PMR G-FORCE | SMA Unggul Garuda Konawe Selatan</title>
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            pmr: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              700: '#be123c',
+              800: '#9f1239',
+              900: '#881337',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --custom-bg-url: url("https://drive.google.com/uc?export=view&id=1Ttk6t-0Jf6iu1jrv05A-aLP3MT0Oot1f");
+    }
+    .custom-bg-surface {
+      background-image: linear-gradient(120deg, rgba(136, 19, 55, 0.92), rgba(159, 18, 57, 0.86) 52%, rgba(28, 25, 23, 0.92)), var(--custom-bg-url);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-900 font-sans antialiased selection:bg-pmr-100 selection:text-pmr-900">
+  <!-- Notifikasi Toast non-blocking -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-[70] max-w-sm rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg border" role="status" aria-live="polite"></div>
+
+  <!-- 1. HALAMAN LOGIN DUA KOLOM -->
+  <div id="login-screen" class="fixed inset-0 z-50 bg-stone-100 overflow-y-auto">
+    <div class="min-h-full grid grid-cols-1 lg:grid-cols-12">
+      <!-- Kolom Kiri: Identitas Sekolah & PMR G-FORCE -->
+      <div class="lg:col-span-6 custom-bg-surface text-white p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-stone-200 shrink-0">
+              <img src="https://smaunggulgaruda.kemdiktisaintek.go.id/img/logo-sma-unggul.png"
+                   alt="Logo SMA Unggul Garuda Konawe Selatan"
+                   class="w-9 h-9 object-contain"
+                   onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');">
+              <span class="hidden text-lg font-black text-pmr-700 leading-none" aria-hidden="true">✚</span>
+              <span class="w-px h-6 bg-stone-200 shrink-0" aria-hidden="true"></span>
+              <img src="https://pmiacehbesar.com/images/logopmi.png"
+                   alt="Logo PMI / PMR"
+                   class="w-9 h-9 object-contain"
+                   onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');">
+              <span class="hidden text-lg font-black text-pmr-700 leading-none" aria-hidden="true">✚</span>
+            </div>
+            <div class="leading-tight">
+              <div class="text-sm font-bold tracking-tight">PMR G-FORCE</div>
+              <div class="text-xs text-rose-100/90">SMA Unggul Garuda Konawe Selatan</div>
+            </div>
+          </div>
+          <span class="login-sync-pill inline-flex items-center gap-1.5 text-[11px] font-bold bg-white/15 border border-white/25 text-white px-3 py-1 rounded-full">
+            <span class="sync-dot w-2 h-2 rounded-full bg-amber-300"></span>
+            <span class="sync-label">Menghubungkan Firestore...</span>
+          </span>
+        </div>
+
+        <div class="my-10 lg:my-0 max-w-lg">
+          <p class="text-xs font-semibold uppercase tracking-wider text-rose-200 mb-3">
+            Portal Internal Organisasi • g-force-konsel
+          </p>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-snug mb-4">
+            Serving with heart, ready through action.
+          </h1>
+          <p class="text-sm text-rose-100/90 leading-relaxed">
+            Sistem kerja terpisah antar-halaman dengan sinkronisasi Cloud Firestore real-time dan cadangan lokal otomatis untuk PMR G-FORCE SMA Unggul Garuda Konawe Selatan.
+          </p>
+        </div>
+
+        <div class="text-xs text-rose-100/85 border-t border-white/15 pt-4 flex flex-wrap items-center justify-between gap-2">
+          <span>Konawe Selatan, Sulawesi Tenggara</span>
+          <span>Sandi awal: <strong class="font-semibold text-white">pmr garuda</strong></span>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Formulir Masuk, Pilihan Peran & Mode Cepat Pakai -->
+      <div class="lg:col-span-6 flex items-center justify-center p-6 sm:p-10 lg:p-12 bg-stone-50">
+        <div class="w-full max-w-md bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+          <div class="mb-5">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Masuk ke Portal</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Pilih peran akses, pakai akun G-FORCE terdaftar, atau gunakan mode cepat pakai.
+            </p>
+          </div>
+
+          <!-- Tombol Mode Cepat Pakai per Peran -->
+          <div class="mb-5">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Mode Cepat Pakai (Langsung Masuk)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-quick-role="Pembina" class="quick-login-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-pmr-800 border border-pmr-200 transition-colors">
+                Pembina PMR
+              </button>
+              <button type="button" data-quick-role="Pengurus Inti" class="quick-login-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition-colors">
+                Pengurus Inti
+              </button>
+              <button type="button" data-quick-role="Anggota" class="quick-login-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition-colors">
+                Anggota
+              </button>
+            </div>
+          </div>
+
+          <form id="login-form" class="space-y-4">
+            <div>
+              <label for="login-role" class="block text-xs font-semibold text-slate-700 mb-1.5">Peran Akses</label>
+              <select id="login-role" required
+                class="w-full rounded-lg bg-white border border-stone-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-pmr-700/20 focus:border-pmr-700">
+                <option value="Pembina">Pembina</option>
+                <option value="Pengurus Inti">Pengurus Inti</option>
+                <option value="Anggota" selected>Anggota</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="login-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email G-FORCE</label>
+              <input id="login-email" type="email" required autocomplete="username" placeholder="kenzoputraG-force@gmail.com"
+                class="w-full rounded-lg bg-white border border-stone-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pmr-700/20 focus:border-pmr-700">
+            </div>
+
+            <div>
+              <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
+              <div class="relative">
+                <input id="login-password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi"
+                  class="w-full rounded-lg bg-white border border-stone-300 pl-3.5 pr-11 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pmr-700/20 focus:border-pmr-700">
+                <button type="button" id="toggle-login-pw" aria-label="Tampilkan atau sembunyikan kata sandi"
+                  class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-slate-800 transition-colors">
+                  <svg id="eye-icon-open" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <svg id="eye-icon-closed" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <p id="login-error" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+
+            <button type="submit" class="w-full bg-pmr-700 hover:bg-pmr-800 text-white font-semibold text-sm py-2.5 px-4 rounded-lg transition-colors">
+              Masuk ke Portal
+            </button>
+          </form>
+
+          <div class="mt-5 pt-4 border-t border-stone-200 flex flex-col gap-2.5">
+            <button type="button" id="open-email-list-btn" class="w-full text-xs font-semibold text-slate-700 hover:text-slate-900 bg-stone-100 hover:bg-stone-200/80 rounded-lg py-2 px-3 transition-colors">
+              Cari Email Anggota Terdaftar
+            </button>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Sandi awal: <span class="font-semibold text-slate-700">pmr garuda</span>. Hak tambah/edit anggota dan atur tim proyek aktif untuk peran <span class="font-semibold text-slate-700">Pembina</span> dan <span class="font-semibold text-slate-700">Pengurus Inti</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Daftar Email Anggota -->
+  <div id="email-list-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/70">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl border border-stone-200 overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-stone-200 bg-stone-50">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Daftar Email Anggota G-FORCE</h2>
+          <p class="text-xs text-slate-500">Klik salah satu nama untuk mengisi form masuk</p>
+        </div>
+        <button type="button" id="close-email-list-btn" aria-label="Tutup daftar email" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-slate-700 font-bold text-sm">✕</button>
+      </div>
+      <div id="email-directory-list" class="p-4 sm:p-5 max-h-[65vh] overflow-y-auto space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Anggota Baru -->
+  <div id="register-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/70">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-stone-200 overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-stone-200 bg-stone-50">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Tambah Anggota Baru</h2>
+          <p class="text-xs text-slate-500">Khusus Pembina &amp; Pengurus Inti</p>
+        </div>
+        <button type="button" id="close-register-modal-btn" aria-label="Tutup form tambah anggota" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-slate-700 font-bold text-sm">✕</button>
+      </div>
+      <form id="register-form" class="p-6 space-y-3.5 max-h-[80vh] overflow-y-auto">
+        <div>
+          <label for="reg-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
+          <input id="reg-name" type="text" required maxlength="100" placeholder="Contoh: Raka Pratama" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="reg-cat" class="block text-xs font-bold text-slate-700 mb-1">Peran / Kategori</label>
+            <select id="reg-cat" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+              <option value="Anggota">Anggota</option>
+              <option value="Sekbid">Sekbid</option>
+              <option value="Pengurus Inti">Pengurus Inti</option>
+              <option value="Dewan Kehormatan">Dewan Kehormatan</option>
+              <option value="Pembina PMR">Pembina PMR</option>
+            </select>
+          </div>
+          <div>
+            <label for="reg-class" class="block text-xs font-bold text-slate-700 mb-1">Angkatan / Kelas</label>
+            <input id="reg-class" type="text" required maxlength="35" placeholder="Contoh: Angkatan 2 • X-A" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+          </div>
+        </div>
+        <div>
+          <label for="reg-role" class="block text-xs font-bold text-slate-700 mb-1">Jabatan</label>
+          <input id="reg-role" type="text" required maxlength="60" value="Anggota Aktif" placeholder="Contoh: Anggota Aktif" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+        </div>
+        <div>
+          <label for="reg-email" class="block text-xs font-bold text-slate-700 mb-1">Email G-FORCE</label>
+          <input id="reg-email" type="email" required maxlength="100" placeholder="rakapratamaG-force@gmail.com" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+        </div>
+        <div>
+          <label for="reg-password" class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Awal (opsional)</label>
+          <input id="reg-password" type="password" minlength="6" placeholder="Kosongkan untuk pakai 'pmr garuda'" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+        </div>
+        <p id="reg-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="cancel-register-modal-btn" class="flex-1 bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-sm py-2.5 rounded-xl transition-colors">Batal</button>
+          <button type="submit" class="flex-1 bg-pmr-700 hover:bg-pmr-800 text-white font-bold text-sm py-2.5 rounded-xl transition-colors">Simpan Anggota</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Edit Anggota -->
+  <div id="edit-member-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/70">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-stone-200 overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-stone-200 bg-stone-50">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Edit Data Anggota</h2>
+          <p id="edit-member-name" class="text-xs text-slate-500 font-semibold"></p>
+        </div>
+        <button type="button" id="close-edit-member-btn" aria-label="Tutup form edit anggota" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-slate-700 font-bold text-sm">✕</button>
+      </div>
+      <form id="edit-member-form" class="p-6 space-y-3.5">
+        <input id="edit-member-email" type="hidden">
+        <div>
+          <label for="edit-member-cat" class="block text-xs font-bold text-slate-700 mb-1">Peran / Kategori</label>
+          <select id="edit-member-cat" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+            <option value="Anggota">Anggota</option>
+            <option value="Sekbid">Sekbid</option>
+            <option value="Pengurus Inti">Pengurus Inti</option>
+            <option value="Dewan Kehormatan">Dewan Kehormatan</option>
+            <option value="Pembina PMR">Pembina PMR</option>
+          </select>
+        </div>
+        <div>
+          <label for="edit-member-role" class="block text-xs font-bold text-slate-700 mb-1">Jabatan</label>
+          <input id="edit-member-role" type="text" required maxlength="60" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+        </div>
+        <div>
+          <label for="edit-member-class" class="block text-xs font-bold text-slate-700 mb-1">Angkatan / Kelas</label>
+          <input id="edit-member-class" type="text" required maxlength="35" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" id="cancel-edit-member-btn" class="flex-1 bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-sm py-2.5 rounded-xl transition-colors">Batal</button>
+          <button type="submit" class="flex-1 bg-pmr-700 hover:bg-pmr-800 text-white font-bold text-sm py-2.5 rounded-xl transition-colors">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Atur Anggota Proyek -->
+  <div id="project-assign-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/70">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl border border-stone-200 overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-stone-200 bg-stone-50">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Penugasan Anggota Proyek</h2>
+          <p id="project-assign-title" class="text-xs text-slate-500 font-semibold"></p>
+        </div>
+        <button type="button" id="close-project-assign-btn" aria-label="Tutup form penugasan proyek" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-slate-700 font-bold text-sm">✕</button>
+      </div>
+      <form id="project-assign-form" class="p-6 space-y-4">
+        <input id="project-assign-index" type="hidden">
+        <div id="project-member-checkboxes" class="max-h-64 overflow-y-auto space-y-1.5 p-2 rounded-xl bg-stone-50 border border-stone-200"></div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="cancel-project-assign-btn" class="flex-1 bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-sm py-2.5 rounded-xl transition-colors">Batal</button>
+          <button type="submit" class="flex-1 bg-pmr-700 hover:bg-pmr-800 text-white font-bold text-sm py-2.5 rounded-xl transition-colors">Simpan Penugasan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. PORTAL UTAMA MULTI-HALAMAN -->
+  <div id="portal-app" class="hidden min-h-screen flex flex-col">
+
+    <!-- Modal Ganti Kata Sandi -->
+    <div id="password-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/70">
+      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-stone-200 overflow-hidden">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-stone-200 bg-stone-50">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Ganti Kata Sandi</h2>
+            <p id="pw-modal-user" class="text-xs text-slate-500 font-semibold truncate"></p>
+          </div>
+          <button type="button" id="close-pw-modal-btn" aria-label="Tutup form ganti kata sandi" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-slate-700 font-bold text-sm">✕</button>
+        </div>
+        <form id="change-password-form" class="p-6 space-y-3.5">
+          <div>
+            <label for="old-password" class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Lama</label>
+            <input id="old-password" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+          </div>
+          <div>
+            <label for="new-password" class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Baru (min. 6 karakter)</label>
+            <input id="new-password" type="password" required minlength="6" autocomplete="new-password" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+          </div>
+          <div>
+            <label for="confirm-password" class="block text-xs font-bold text-slate-700 mb-1">Konfirmasi Kata Sandi Baru</label>
+            <input id="confirm-password" type="password" required minlength="6" autocomplete="new-password" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+          </div>
+          <p id="pw-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+          <div class="flex gap-2 pt-2">
+            <button type="button" id="cancel-pw-modal-btn" class="flex-1 bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-sm py-2.5 rounded-xl transition-colors">Batal</button>
+            <button type="submit" class="flex-1 bg-pmr-700 hover:bg-pmr-800 text-white font-bold text-sm py-2.5 rounded-xl transition-colors">Simpan Sandi</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Header Sticky & Tab Navigasi Multi-Halaman -->
+    <header class="sticky top-0 z-30 bg-white border-b border-stone-200 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="brand-home-btn" class="flex items-center gap-3 group text-left">
+          <div class="flex items-center gap-1.5 bg-white border border-stone-200 px-2.5 py-1 rounded-full shrink-0">
+            <span class="w-8 h-8 rounded-full bg-white grid place-items-center overflow-hidden">
+              <img src="https://smaunggulgaruda.kemdiktisaintek.go.id/img/logo-sma-unggul.png"
+                   alt="Logo SMA Unggul Garuda Konawe Selatan"
+                   class="w-full h-full object-contain"
+                   onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');">
+              <span class="hidden font-black text-base text-pmr-700 leading-none" aria-hidden="true">✚</span>
+            </span>
+            <span class="w-px h-5 bg-stone-200 shrink-0" aria-hidden="true"></span>
+            <span class="w-8 h-8 rounded-full bg-white grid place-items-center overflow-hidden">
+              <img src="https://pmiacehbesar.com/images/logopmi.png"
+                   alt="Logo PMI / PMR"
+                   class="w-full h-full object-contain"
+                   onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');">
+              <span class="hidden font-black text-base text-pmr-700 leading-none" aria-hidden="true">✚</span>
+            </span>
+          </div>
+          <div>
+            <span class="block font-extrabold text-sm sm:text-base tracking-tight text-slate-900 leading-tight group-hover:text-pmr-700 transition-colors">G-FORCE PMR</span>
+            <span class="block text-[11px] font-medium text-slate-500">SMA Unggul Garuda Konawe Selatan</span>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-2 ml-auto sm:ml-0 flex-wrap">
+          <button type="button" id="sync-status-btn" title="Klik untuk menyinkronkan ulang data dengan Firestore"
+            class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-stone-100 hover:bg-stone-200/80 text-slate-700 border border-stone-200 px-3 py-1.5 rounded-lg transition-colors">
+            <span class="sync-dot w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="sync-label">Firestore...</span>
+          </button>
+          <span id="current-user-greeting" class="hidden md:inline-block text-xs font-semibold text-slate-700 bg-stone-100 border border-stone-200 px-3 py-1.5 rounded-lg max-w-[210px] truncate"></span>
+          <button type="button" id="open-pw-modal-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-pmr-50 text-pmr-800 hover:bg-pmr-100 border border-pmr-200 transition-colors">
+            Ganti Sandi
+          </button>
+          <button type="button" id="logout-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition-colors">
+            Keluar
+          </button>
+        </div>
+      </div>
+
+      <!-- Bilah Tab 8 Halaman dengan Logo/Ikon Khas -->
+      <div class="border-t border-stone-200 bg-stone-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <nav aria-label="Navigasi halaman utama" class="flex items-center gap-1.5 py-2 overflow-x-auto no-scrollbar" role="tablist">
+            <button type="button" data-page="beranda" role="tab" aria-selected="true" class="page-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors bg-pmr-700 text-white shadow-sm">
+              <span class="text-sm leading-none" aria-hidden="true">🏠</span>
+              <span>Beranda</span>
+            </button>
+            <button type="button" data-page="anggota" role="tab" aria-selected="false" class="page-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors text-slate-600 hover:bg-white hover:text-pmr-700">
+              <span class="text-sm leading-none" aria-hidden="true">👥</span>
+              <span>Anggota</span>
+            </button>
+            <button type="button" data-page="absensi" role="tab" aria-selected="false" class="page-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors text-slate-600 hover:bg-white hover:text-pmr-700">
+              <span class="text-sm leading-none" aria-hidden="true">📋</span>
+              <span>Absensi</span>
+            </button>
+            <button type="button" data-page="inventaris" role="tab" aria-selected="false" class="page-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors text-slate-600 hover:bg-white hover:text-pmr-700">
+              <span class="text-sm leading-none" aria-hidden="true">🧰</span>
+              <span>Inventaris</span>
+            </button>
+            <button type="button" data-page="keuangan" role="tab" aria-selected="false" class="page-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors text-slate-600 hover:bg-white hover:text-pmr-700">
+              <span class="text-sm leading-none" aria-hidden="true">💰</span>
+              <span>Keuangan</span>
+            </button>
+            <button type="button" data-page="kalender" role="tab" aria-selected="false" class="page-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors text-slate-600 hover:bg-white hover:text-pmr-700">
+              <span class="text-sm leading-none" aria-hidden="true">📅</span>
+              <span>Kalender</span>
+            </button>
+            <button type="button" data-page="pengumuman" role="tab" aria-selected="false" class="page-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors text-slate-600 hover:bg-white hover:text-pmr-700">
+              <span class="text-sm leading-none" aria-hidden="true">📢</span>
+              <span>Pengumuman</span>
+            </button>
+            <button type="button" data-page="visi-proyek" role="tab" aria-selected="false" class="page-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors text-slate-600 hover:bg-white hover:text-pmr-700">
+              <span class="text-sm leading-none" aria-hidden="true">🎯</span>
+              <span>Visi &amp; Proyek</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama (Hanya 1 halaman tampil pada satu waktu) -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">
+
+      <!-- HALAMAN 1: BERANDA (🏠) -->
+      <section id="page-beranda" data-page-view="beranda" class="space-y-8">
+        <div class="rounded-3xl p-7 sm:p-11 custom-bg-surface text-white shadow-sm border border-pmr-900/20">
+          <div class="max-w-3xl">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-full shrink-0">
+                <div class="w-8 h-8 rounded-full bg-white grid place-items-center overflow-hidden">
+                  <img src="https://smaunggulgaruda.kemdiktisaintek.go.id/img/logo-sma-unggul.png"
+                       alt="Logo SMA Unggul Garuda Konawe Selatan"
+                       class="w-full h-full object-contain"
+                       onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');">
+                  <span class="hidden text-base font-black text-pmr-700 leading-none" aria-hidden="true">✚</span>
+                </div>
+                <span class="w-px h-5 bg-stone-200 shrink-0" aria-hidden="true"></span>
+                <div class="w-8 h-8 rounded-full bg-white grid place-items-center overflow-hidden">
+                  <img src="https://pmiacehbesar.com/images/logopmi.png"
+                       alt="Logo PMI / PMR"
+                       class="w-full h-full object-contain"
+                       onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');">
+                  <span class="hidden text-base font-black text-pmr-700 leading-none" aria-hidden="true">✚</span>
+                </div>
+                <span class="w-px h-5 bg-stone-200 shrink-0" aria-hidden="true"></span>
+                <span class="w-8 h-8 rounded-full bg-pmr-50 text-pmr-800 border border-pmr-200 grid place-items-center text-base font-black" title="Logo Halaman Beranda" aria-hidden="true">🏠</span>
+              </div>
+              <span class="inline-block text-[11px] sm:text-xs font-extrabold tracking-wider uppercase text-rose-100 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
+                Palang Merah Remaja • G-FORCE
+              </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-3">
+              Serving with heart, ready through action.
+            </h1>
+            <p class="text-sm sm:text-base text-rose-100/95 leading-relaxed mb-6 max-w-2xl">
+              Portal organisasi PMR G-FORCE SMA Unggul Garuda Konawe Selatan dengan sinkronisasi real-time Cloud Firestore (proyek <code class="text-white font-semibold">g-force-konsel</code>) dan cadangan lokal otomatis.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" data-goto-page="anggota" class="inline-flex items-center justify-center bg-white text-pmr-800 hover:bg-rose-50 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-colors">
+                Buka Halaman Anggota
+              </button>
+              <button type="button" data-goto-page="keuangan" class="inline-flex items-center justify-center bg-pmr-900/80 hover:bg-pmr-900 border border-white/30 text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-colors">
+                Catat Keuangan Perlengkapan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Statistik Real-Time -->
+        <div aria-label="Ringkasan Statistik" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+            <strong id="member-count" class="block text-3xl sm:text-4xl font-black text-pmr-700">16</strong>
+            <span class="text-xs sm:text-sm font-medium text-slate-500 mt-1 block">Anggota &amp; pengurus</span>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+            <strong id="item-count" class="block text-3xl sm:text-4xl font-black text-pmr-700">7</strong>
+            <span class="text-xs sm:text-sm font-medium text-slate-500 mt-1 block">Total unit inventaris</span>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+            <strong id="project-count" class="block text-3xl sm:text-4xl font-black text-pmr-700">5</strong>
+            <span class="text-xs sm:text-sm font-medium text-slate-500 mt-1 block">Program kerja</span>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+            <strong id="finance-home-total" class="block text-xl sm:text-2xl font-black text-pmr-700 leading-tight pt-1">Rp 0</strong>
+            <span class="text-xs sm:text-sm font-medium text-slate-500 mt-1 block">Pengeluaran perlengkapan</span>
+          </div>
+        </div>
+
+        <!-- Visi & Misi Singkat di Beranda -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+            <span class="inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-3 py-1 rounded-full mb-3">Visi PMR G-FORCE</span>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              "Terwujudnya PMR G-Force SMA Unggul Garuda Konawe Selatan sebagai organisasi relawan muda yang humanis, kompeten, dan kolaboratif dalam membangun budaya kesehatan, meningkatkan kepedulian sosial, serta menciptakan lingkungan sekolah dan asrama yang sehat, tanggap, dan harmonis."
+            </p>
+          </article>
+          <article class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+            <span class="inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-3 py-1 rounded-full mb-3">Misi Utama PMR G-FORCE</span>
+            <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-600 space-y-1.5 leading-relaxed">
+              <li>Menanamkan nilai empati, solidaritas, kesukarelaan, dan tanggung jawab kemanusiaan.</li>
+              <li>Meningkatkan kompetensi anggota melalui DIKLAT tahunan dan pelatihan kepalangmerahan berkelanjutan.</li>
+              <li>Mengembangkan kesiapsiagaan pertolongan pertama, kesehatan remaja, dan situasi darurat.</li>
+              <li>Berkolaborasi dengan OSIS Bidang Kesehatan serta menumbuhkan budaya hidup sehat di sekolah dan asrama.</li>
+            </ol>
+          </article>
+        </div>
+
+        <!-- Kartu Pintasan ke Seluruh Halaman -->
+        <div>
+          <div class="mb-4">
+            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Pintasan Halaman</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Buka halaman spesifik sesuai kebutuhan tugas.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <button type="button" data-goto-page="anggota" class="text-left bg-white hover:border-pmr-300 border border-stone-200 rounded-2xl p-5 shadow-sm transition-colors group">
+              <div class="w-10 h-10 rounded-xl bg-pmr-50 text-pmr-800 border border-pmr-200 grid place-items-center text-lg mb-3" aria-hidden="true">👥</div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base group-hover:text-pmr-700 transition-colors">Anggota</h3>
+              <p class="text-xs text-slate-500 mt-1">Direktori anggota, angkatan, jabatan, dan kelola data anggota.</p>
+            </button>
+            <button type="button" data-goto-page="absensi" class="text-left bg-white hover:border-pmr-300 border border-stone-200 rounded-2xl p-5 shadow-sm transition-colors group">
+              <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 grid place-items-center text-lg mb-3" aria-hidden="true">📋</div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base group-hover:text-pmr-700 transition-colors">Absensi</h3>
+              <p class="text-xs text-slate-500 mt-1">Jadwal tugas mingguan, pencatatan kehadiran, dan rekap absensi.</p>
+            </button>
+            <button type="button" data-goto-page="inventaris" class="text-left bg-white hover:border-pmr-300 border border-stone-200 rounded-2xl p-5 shadow-sm transition-colors group">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 grid place-items-center text-lg mb-3" aria-hidden="true">🧰</div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base group-hover:text-pmr-700 transition-colors">Inventaris</h3>
+              <p class="text-xs text-slate-500 mt-1">Perlengkapan PMR, unit tersedia, dipakai, dan kondisi rusak.</p>
+            </button>
+            <button type="button" data-goto-page="keuangan" class="text-left bg-white hover:border-pmr-300 border border-stone-200 rounded-2xl p-5 shadow-sm transition-colors group">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 grid place-items-center text-lg mb-3" aria-hidden="true">💰</div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base group-hover:text-pmr-700 transition-colors">Keuangan</h3>
+              <p class="text-xs text-slate-500 mt-1">Pembelian perlengkapan, harga satuan, total otomatis, dan rekap Rp.</p>
+            </button>
+            <button type="button" data-goto-page="kalender" class="text-left bg-white hover:border-pmr-300 border border-stone-200 rounded-2xl p-5 shadow-sm transition-colors group">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 grid place-items-center text-lg mb-3" aria-hidden="true">📅</div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base group-hover:text-pmr-700 transition-colors">Kalender</h3>
+              <p class="text-xs text-slate-500 mt-1">Jadwal latihan, peringatan hari penting, dan agenda kegiatan.</p>
+            </button>
+            <button type="button" data-goto-page="pengumuman" class="text-left bg-white hover:border-pmr-300 border border-stone-200 rounded-2xl p-5 shadow-sm transition-colors group">
+              <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 grid place-items-center text-lg mb-3" aria-hidden="true">📢</div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base group-hover:text-pmr-700 transition-colors">Pengumuman</h3>
+              <p class="text-xs text-slate-500 mt-1">Papan informasi resmi dan koordinasi kegiatan organisasi.</p>
+            </button>
+            <button type="button" data-goto-page="visi-proyek" class="text-left bg-white hover:border-pmr-300 border border-stone-200 rounded-2xl p-5 shadow-sm transition-colors group sm:col-span-2">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 grid place-items-center text-lg mb-3" aria-hidden="true">🎯</div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base group-hover:text-pmr-700 transition-colors">Visi &amp; Proyek</h3>
+              <p class="text-xs text-slate-500 mt-1">Visi, misi lengkap, progres program kerja, serta penugasan anggota per proyek.</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN 2: ANGGOTA (👥) -->
+      <section id="page-anggota" data-page-view="anggota" class="hidden space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="flex items-start gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-pmr-100 text-pmr-800 border border-pmr-200 grid place-items-center text-2xl shrink-0" title="Logo Halaman Anggota" aria-hidden="true">👥</div>
+            <div>
+              <span class="inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-0.5 rounded-full mb-1">Halaman Anggota</span>
+              <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Direktori Anggota &amp; Struktur</h2>
+              <p class="text-sm text-slate-500 mt-0.5">Data anggota, angkatan, jabatan, dan peran di PMR G-FORCE.</p>
+            </div>
+          </div>
+          <button type="button" id="add-member-in-portal-btn" class="hidden px-4 py-2.5 rounded-xl text-xs font-bold bg-pmr-700 hover:bg-pmr-800 text-white shadow-sm transition-colors">
+            + Tambah Anggota Baru
+          </button>
+        </div>
+
+        <div id="member-filters" class="flex flex-wrap gap-2"></div>
+        <div id="member-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- HALAMAN 3: ABSENSI (📋) -->
+      <section id="page-absensi" data-page-view="absensi" class="hidden space-y-5">
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-800 border border-rose-200 grid place-items-center text-2xl shrink-0" title="Logo Halaman Absensi" aria-hidden="true">📋</div>
+          <div>
+            <span class="inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-0.5 rounded-full mb-1">Halaman Absensi</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Absensi &amp; Jadwal Tugas</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Pencatatan kehadiran kegiatan/latihan, rekap status, dan jadwal petugas mingguan.</p>
+          </div>
+        </div>
+
+        <div id="attendance-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="schedule" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-slate-900">Riwayat Kehadiran</h3>
+              <span id="attendance-count-badge" class="text-[11px] font-semibold text-slate-500 bg-stone-100 px-2.5 py-1 rounded-full">0 catatan</span>
+            </div>
+            <div id="attendance-list" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+          </div>
+
+          <form id="attendance-form" class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+            <h3 class="font-bold text-slate-900">Catat Kehadiran</h3>
+            <div>
+              <label for="att-date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+              <input id="att-date" type="date" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+            </div>
+            <div>
+              <label for="att-member" class="block text-xs font-bold text-slate-700 mb-1">Nama Anggota</label>
+              <select id="att-member" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700"></select>
+            </div>
+            <div>
+              <label for="att-status" class="block text-xs font-bold text-slate-700 mb-1">Status Kehadiran</label>
+              <select id="att-status" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+                <option value="Hadir">Hadir</option>
+                <option value="Izin">Izin</option>
+                <option value="Sakit">Sakit</option>
+                <option value="Alpa">Alpa</option>
+              </select>
+            </div>
+            <div>
+              <label for="att-note" class="block text-xs font-bold text-slate-700 mb-1">Catatan Kegiatan / Latihan</label>
+              <input id="att-note" type="text" placeholder="Contoh: Latihan pertolongan pertama" maxlength="200" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+            </div>
+            <button type="submit" class="w-full bg-pmr-700 hover:bg-pmr-800 text-white font-bold text-sm py-2.5 px-4 rounded-xl transition-colors shadow-sm">
+              Simpan Absensi
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- HALAMAN 4: INVENTARIS (🧰) -->
+      <section id="page-inventaris" data-page-view="inventaris" class="hidden space-y-5">
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 border border-amber-200 grid place-items-center text-2xl shrink-0" title="Logo Halaman Inventaris" aria-hidden="true">🧰</div>
+          <div>
+            <span class="inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-0.5 rounded-full mb-1">Halaman Inventaris</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Inventaris Perlengkapan PMR</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Daftar perlengkapan, jumlah unit, ketersediaan, dan kondisi barang.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div id="inventory-list" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+          <form id="inventory-form" class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+            <h3 class="font-bold text-slate-900">Tambah Perlengkapan</h3>
+            <div>
+              <label for="inv-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Perlengkapan</label>
+              <input id="inv-name" name="name" type="text" required maxlength="100" placeholder="Contoh: Kotak P3K" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="inv-total" class="block text-xs font-bold text-slate-700 mb-1">Total</label>
+                <input id="inv-total" name="total" type="number" min="0" max="10000" step="1" required value="1" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+              </div>
+              <div>
+                <label for="inv-used" class="block text-xs font-bold text-slate-700 mb-1">Dipakai</label>
+                <input id="inv-used" name="used" type="number" min="0" max="10000" step="1" required value="0" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+              </div>
+              <div>
+                <label for="inv-damaged" class="block text-xs font-bold text-slate-700 mb-1">Rusak</label>
+                <input id="inv-damaged" name="damaged" type="number" min="0" max="10000" step="1" required value="0" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+              </div>
+            </div>
+            <div>
+              <label for="inv-note" class="block text-xs font-bold text-slate-700 mb-1">Kondisi / Catatan</label>
+              <input id="inv-note" name="note" type="text" maxlength="200" placeholder="Contoh: Baik, siap pakai di UKS" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+            </div>
+            <button type="submit" class="w-full bg-pmr-700 hover:bg-pmr-800 text-white font-bold text-sm py-2.5 px-4 rounded-xl transition-colors shadow-sm">
+              Simpan Inventaris
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- HALAMAN 5: KEUANGAN (💰) -->
+      <section id="page-keuangan" data-page-view="keuangan" class="hidden space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3.5">
+          <div class="flex items-start gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 border border-emerald-200 grid place-items-center text-2xl shrink-0" title="Logo Halaman Keuangan" aria-hidden="true">💰</div>
+            <div>
+              <span class="inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-0.5 rounded-full mb-1">Halaman Keuangan</span>
+              <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Keuangan &amp; Pembelian Perlengkapan</h2>
+              <p class="text-sm text-slate-500 mt-0.5">Catat perlengkapan yang dibeli, jumlah unit, harga satuan, total otomatis, tanggal, dan catatan.</p>
+            </div>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl px-4 py-3 shadow-sm">
+            <span class="block text-[11px] font-semibold text-slate-500">Rekap Total Pengeluaran</span>
+            <strong id="finance-total-expense" class="text-lg sm:text-xl font-black text-pmr-700">Rp 0</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="font-bold text-slate-900">Riwayat Pembelian Perlengkapan</h3>
+              <span id="finance-item-badge" class="text-[11px] font-semibold text-slate-500 bg-stone-100 px-2.5 py-1 rounded-full">0 transaksi</span>
+            </div>
+            <div id="finance-list" class="space-y-3"></div>
+          </div>
+
+          <form id="finance-form" class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+            <h3 class="font-bold text-slate-900">Catat Pembelian Barang</h3>
+            <div>
+              <label for="fin-date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pembelian</label>
+              <input id="fin-date" name="date" type="date" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+            </div>
+            <div>
+              <label for="fin-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Perlengkapan</label>
+              <input id="fin-name" name="name" type="text" required maxlength="100" placeholder="Contoh: Kasa Steril / Bidai" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="fin-qty" class="block text-xs font-bold text-slate-700 mb-1">Jumlah Unit</label>
+                <input id="fin-qty" name="qty" type="number" min="1" max="10000" step="1" required value="1" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+              </div>
+              <div>
+                <label for="fin-price" class="block text-xs font-bold text-slate-700 mb-1">Harga Satuan (Rp)</label>
+                <input id="fin-price" name="price" type="number" min="0" max="1000000000" step="1" required placeholder="25000" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+              </div>
+            </div>
+            <div class="rounded-xl bg-stone-50 border border-stone-200 px-3.5 py-2.5 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Total Harga (Otomatis)</span>
+              <strong id="fin-preview-total" class="text-sm font-extrabold text-pmr-700">Rp 0</strong>
+            </div>
+            <div>
+              <label for="fin-note" class="block text-xs font-bold text-slate-700 mb-1">Catatan</label>
+              <input id="fin-note" name="note" type="text" maxlength="200" placeholder="Contoh: Kas PMR untuk stok UKS" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+            </div>
+            <button type="submit" class="w-full bg-pmr-700 hover:bg-pmr-800 text-white font-bold text-sm py-2.5 px-4 rounded-xl transition-colors shadow-sm">
+              Simpan Pembelian
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- HALAMAN 6: KALENDER (📅) -->
+      <section id="page-kalender" data-page-view="kalender" class="hidden space-y-5">
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-800 border border-sky-200 grid place-items-center text-2xl shrink-0" title="Logo Halaman Kalender" aria-hidden="true">📅</div>
+          <div>
+            <span class="inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-0.5 rounded-full mb-1">Halaman Kalender</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Kalender &amp; Agenda Kegiatan</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Jadwal latihan, peringatan hari penting, dan agenda PMR G-FORCE.</p>
+          </div>
+        </div>
+
+        <div id="calendar-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- HALAMAN 7: PENGUMUMAN (📢) -->
+      <section id="page-pengumuman" data-page-view="pengumuman" class="hidden space-y-5">
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-800 border border-teal-200 grid place-items-center text-2xl shrink-0" title="Logo Halaman Pengumuman" aria-hidden="true">📢</div>
+          <div>
+            <span class="inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-0.5 rounded-full mb-1">Halaman Pengumuman</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Papan Pengumuman Resmi</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Informasi kegiatan, briefing, dan koordinasi anggota PMR.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div id="announcement-list" class="lg:col-span-2 space-y-3"></div>
+
+          <form id="announcement-form" class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+            <h3 class="font-bold text-slate-900">Publikasikan Pengumuman</h3>
+            <div>
+              <label for="ann-title" class="block text-xs font-bold text-slate-700 mb-1">Judul Pengumuman</label>
+              <input id="ann-title" name="title" type="text" maxlength="120" required placeholder="Judul pengumuman" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700">
+            </div>
+            <div>
+              <label for="ann-content" class="block text-xs font-bold text-slate-700 mb-1">Isi Pengumuman</label>
+              <textarea id="ann-content" name="content" rows="4" maxlength="2000" required placeholder="Tuliskan informasi atau jadwal koordinasi..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pmr-700 focus:border-pmr-700"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-pmr-700 hover:bg-pmr-800 text-white font-bold text-sm py-2.5 px-4 rounded-xl transition-colors shadow-sm">
+              Simpan Pengumuman
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- HALAMAN 8: VISI & PROYEK (🎯) -->
+      <section id="page-visi-proyek" data-page-view="visi-proyek" class="hidden space-y-5">
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-800 border border-indigo-200 grid place-items-center text-2xl shrink-0" title="Logo Halaman Visi & Proyek" aria-hidden="true">🎯</div>
+          <div>
+            <span class="inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-0.5 rounded-full mb-1">Halaman Visi &amp; Proyek</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Visi, Misi &amp; Program Kerja</h2>
+            <p class="text-sm text-slate-500 mt-0.5">
+              Slogan: <span class="font-semibold text-pmr-700">"Serving with heart, ready through action"</span> • Progres program kerja &amp; penugasan tim.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+            <span class="inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-3 py-1 rounded-full mb-3">Visi PMR G-FORCE</span>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              "Terwujudnya PMR G-Force SMA Unggul Garuda Konawe Selatan sebagai organisasi relawan muda yang humanis, kompeten, dan kolaboratif dalam membangun budaya kesehatan, meningkatkan kepedulian sosial, serta menciptakan lingkungan sekolah dan asrama yang sehat, tanggap, dan harmonis."
+            </p>
+          </article>
+          <article class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+            <span class="inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-3 py-1 rounded-full mb-3">Misi PMR G-FORCE</span>
+            <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1.5 leading-relaxed">
+              <li>Membangun jiwa kemanusiaan dan kepedulian dengan menanamkan nilai empati, solidaritas, kesukarelaan, dan tanggung jawab kepada seluruh anggota.</li>
+              <li>Meningkatkan kualitas dan kompetensi anggota melalui DIKLAT tahunan bagi anggota baru serta pembelajaran dan pelatihan materi kepalangmerahan secara berkelanjutan.</li>
+              <li>Mengembangkan keterampilan dan kesiapsiagaan anggota dalam bidang pertolongan pertama, kesehatan remaja, dan penanganan situasi darurat.</li>
+              <li>Menjadi mitra kolaboratif OSIS bidang Kesehatan dalam merencanakan, mendukung, dan melaksanakan program kerja yang berkaitan dengan kesehatan dan kebugaran siswa.</li>
+              <li>Mendorong budaya hidup sehat melalui kegiatan olahraga, edukasi kesehatan, dan aktivitas promotif di lingkungan sekolah dan asrama.</li>
+              <li>Menumbuhkan solidaritas dan kepedulian antarsiswa melalui pendampingan sukarela serta dukungan terhadap proses adaptasi kehidupan berasrama.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div id="project-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-stone-200 py-5 px-4 text-center text-xs font-medium text-slate-500">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2.5">
+        <span>G-FORCE • PMR SMA Unggul Garuda Konawe Selatan</span>
+        <span class="hidden sm:inline" aria-hidden="true">•</span>
+        <span>Firestore: <strong class="font-semibold text-slate-700">g-force-konsel</strong></span>
+        <span class="hidden sm:inline" aria-hidden="true">•</span>
+        <span>Serving with heart, ready through action</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      getDocs
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    (() => {
+      'use strict';
+
+      // Konfigurasi Firebase proyek g-force-konsel
+      const firebaseConfig = {
+        apiKey: 'AIzaSyCPou5efXe0GRxUQYG7dhGih2hdrhByKAg',
+        authDomain: 'g-force-konsel.firebaseapp.com',
+        projectId: 'g-force-konsel',
+        storageBucket: 'g-force-konsel.firebasestorage.app',
+        messagingSenderId: '1079619786800',
+        appId: '1:1079619786800:web:74be8cedf4b4354ab8b5f5',
+        measurementId: 'G-4KDGY7JBZF'
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const createEl = (tag, className = '', text = '') => {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text) el.textContent = text;
+        return el;
+      };
+
+      let toastTimer = null;
+      const showToast = (msg, isError = false) => {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = `fixed bottom-5 right-5 z-[70] max-w-sm rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg border ${
+          isError
+            ? 'bg-red-50 text-red-800 border-red-200'
+            : 'bg-slate-900 text-white border-slate-700'
+        }`;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('hidden');
+        }, 3200);
+      };
+
+      // Indikator status sinkronisasi Firestore
+      const setSyncStatus = (state, labelText) => {
+        const dotColor =
+          state === 'live'
+            ? 'bg-emerald-400'
+            : state === 'fallback'
+            ? 'bg-amber-400'
+            : 'bg-rose-400';
+
+        document.querySelectorAll('.sync-dot').forEach((dot) => {
+          dot.className = `sync-dot w-2 h-2 rounded-full ${dotColor}`;
+        });
+        document.querySelectorAll('.sync-label').forEach((lbl) => {
+          lbl.textContent = labelText;
+        });
+      };
+
+      // Data anggota awal: [Nama, Kategori/Peran, Jabatan, Angkatan/Kelas, Email]
+      const initialMembers = [
+        ['Erika Immanuela Silas, S.Pd., Gr.', 'Pembina PMR', 'Pembina PMR', 'Pembina • Konsel', 'erikaimmanuelaG-force@gmail.com'],
+        ['Kenzo Putra Wijaya', 'Pengurus Inti', 'Ketua PMR', 'Angkatan 1 • X-D', 'kenzoputraG-force@gmail.com'],
+        ['Athifa Kinaryoshi Nadine', 'Pengurus Inti', 'Wakil Ketua', 'Angkatan 1 • X-A', 'athifakinaryoshiG-force@gmail.com'],
+        ['Faisha Putri Huwaida', 'Pengurus Inti', 'Sekretaris', 'Angkatan 1 • X-C', 'faishaputriG-force@gmail.com'],
+        ['Zata Yumni Tarisa', 'Pengurus Inti', 'Bendahara', 'Angkatan 1 • X-B', 'zatayumniG-force@gmail.com'],
+        ['Fairuz Waliy', 'Sekbid', 'Koordinator Perlengkapan', 'Angkatan 1 • X-D', 'fairuzwaliyG-force@gmail.com'],
+        ['Idrawan (OSIS Bidang Kesehatan)', 'Dewan Kehormatan', 'OSIS Bidang Kesehatan', 'Angkatan 1 • X-C', 'idrawanG-force@gmail.com'],
+        ['Syaloom Meylanie Evelyn H. (MPK)', 'Dewan Kehormatan', 'MPK', 'Angkatan 1 • X-A', 'syaloommeylanieG-force@gmail.com'],
+        ['Junaldi', 'Sekbid', 'Anggota PDD', 'Angkatan 1 • X-D', 'junaldiG-force@gmail.com'],
+        ['Khaira Pradita', 'Sekbid', 'Anggota PDD', 'Angkatan 1 • X-D', 'khairapraditaG-force@gmail.com'],
+        ['Hafizah Zahirah Hadju', 'Anggota', 'Anggota Aktif', 'Angkatan 1 • X-C', 'hafizahzahirahG-force@gmail.com'],
+        ['Muhammad Raziq Fahreza', 'Anggota', 'Anggota Aktif', 'Angkatan 1 • X-C', 'muhammadraziqG-force@gmail.com'],
+        ['Gusti Bagus Yoga Tantra W.', 'Anggota', 'Anggota Aktif', 'Angkatan 1 • X-B', 'gustibagusG-force@gmail.com'],
+        ['Jois Christiani Beukliu', 'Anggota', 'Anggota Aktif', 'Angkatan 1 • X-B', 'joischristianiG-force@gmail.com'],
+        ['Keisya Marviona Benu', 'Anggota', 'Anggota Aktif', 'Angkatan 1 • X-B', 'keisyamarvionaG-force@gmail.com'],
+        ['Marha Narini Zayra Bahsuan', 'Anggota', 'Anggota Aktif', 'Angkatan 1 • X-B', 'marhanariniG-force@gmail.com']
+      ];
+
+      const DEFAULT_PASSWORD = 'pmr garuda';
+      const PW_STORAGE_KEY = 'gforce-pw-hashes-v3';
+      const SESSION_KEY = 'gforce-session-v3';
+      const DATA_KEY = 'gforce-portal-data-v3';
+      const PAGE_KEY = 'gforce-active-page-v3';
+      const CUSTOM_MEMBERS_KEY = 'gforce-custom-members-v3';
+      const MEMBER_OVERRIDES_KEY = 'gforce-member-overrides-v3';
+      const PROJECT_ASSIGNS_KEY = 'gforce-project-assigns-v3';
+
+      let currentUser = null;
+      let activeLoginRole = 'Anggota';
+      const validPages = ['beranda', 'anggota', 'absensi', 'inventaris', 'keuangan', 'kalender', 'pengumuman', 'visi-proyek'];
+      let activePage = 'beranda';
+
+      const safeReadJSON = (key, fallback) => {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          return JSON.parse(raw);
+        } catch {
+          return fallback;
+        }
+      };
+
+      const safeWriteJSON = (key, value) => {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch {
+          return false;
+        }
+      };
+
+      // Cek hak akses Pembina / Pengurus Inti
+      const isPrivilegedUser = (user) => {
+        if (!user) return false;
+        if (user.loginRole === 'Pembina' || user.loginRole === 'Pengurus Inti') return true;
+        return user.category === 'Pembina PMR' || user.category === 'Pengurus Inti';
+      };
+
+      // Navigasi tab multi-halaman
+      const setActivePage = (pageName, persist = true) => {
+        const target = validPages.includes(pageName) ? pageName : 'beranda';
+        activePage = target;
+
+        document.querySelectorAll('[data-page-view]').forEach((viewEl) => {
+          viewEl.classList.toggle('hidden', viewEl.dataset.pageView !== target);
+        });
+
+        document.querySelectorAll('.page-tab').forEach((tabEl) => {
+          const isSelected = tabEl.dataset.page === target;
+          tabEl.setAttribute('aria-selected', String(isSelected));
+          tabEl.className = `page-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
+            isSelected
+              ? 'bg-pmr-700 text-white shadow-sm'
+              : 'text-slate-600 hover:bg-white hover:text-pmr-700'
+          }`;
+        });
+
+        if (persist) {
+          try {
+            localStorage.setItem(PAGE_KEY, target);
+          } catch {
+            // abaikan
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const savedPage = (() => {
+        try {
+          return localStorage.getItem(PAGE_KEY);
+        } catch {
+          return null;
+        }
+      })();
+      if (savedPage && validPages.includes(savedPage)) {
+        activePage = savedPage;
+      }
+
+      document.querySelectorAll('.page-tab').forEach((tab) => {
+        tab.addEventListener('click', () => setActivePage(tab.dataset.page));
+      });
+      document.querySelectorAll('[data-goto-page]').forEach((btn) => {
+        btn.addEventListener('click', () => setActivePage(btn.dataset.gotoPage));
+      });
+      if ($('brand-home-btn')) {
+        $('brand-home-btn').addEventListener('click', () => setActivePage('beranda'));
+      }
+
+      // Data anggota & override
+      let customMembers = safeReadJSON(CUSTOM_MEMBERS_KEY, []);
+      if (!Array.isArray(customMembers)) customMembers = [];
+
+      let memberOverrides = safeReadJSON(MEMBER_OVERRIDES_KEY, {});
+      if (!memberOverrides || typeof memberOverrides !== 'object') memberOverrides = {};
+
+      const getAllMembers = () => {
+        return initialMembers.concat(customMembers).map((m) => {
+          const key = String(m[4] || '').toLowerCase();
+          const ov = memberOverrides[key];
+          return {
+            name: m[0],
+            category: ov && ov.category ? ov.category : m[1],
+            role: ov && ov.role ? ov.role : m[2],
+            classBatch: ov && ov.classBatch ? ov.classBatch : m[3],
+            email: m[4]
+          };
+        });
+      };
+
+      // Data jadwal, kalender, proyek, inventaris, keuangan, pengumuman, absensi
+      const duties = [
+        ['Minggu 1', 'Yumni, Idrawan, Hafizah, Junaldi, Faisha'],
+        ['Minggu 2', 'Kenzo, Eza, Fairuz, Atifah, Cia'],
+        ['Minggu 3', 'Syaloom, Kenzo, Yoga, Fairuz, Yumni'],
+        ['Minggu 4', 'Syaloom, Idrawan, Faisha, Hafizah, Yoga']
+      ];
+
+      const calendarEvents = [
+        ['Rutin Mingguan', 'Latihan Kepalangmerahan & Pertolongan Pertama', 'Pembalutan, pembidaian, dan simulasi penanganan darurat di sekolah/asrama.'],
+        ['Rutin Mingguan', 'Garuda Boarding Health Day', 'Olahraga bersama dan edukasi kesehatan kolaborasi OSIS Bidang Kesehatan.'],
+        ['17 September', 'Hari Ulang Tahun Palang Merah Indonesia', 'Peringatan hari jadi PMI dan refleksi kepalangmerahan anggota.'],
+        ['31 Januari', 'Ulang Tahun Kenzo Putra Wijaya & Muhammad Raziq Fahreza', 'Agenda ucapan dan kebersamaan anggota G-FORCE.'],
+        ['Agenda Tahunan', 'DIKLAT Anggota Baru PMR G-FORCE', 'Pembekalan materi dasar, kedisiplinan, dan kesiapsiagaan relawan muda.'],
+        ['Agenda Rutin', 'Briefing & Evaluasi Petugas Upacara Bendera', 'Koordinasi kesiapan perlengkapan P3K dan tugas lapangan.']
+      ];
+
+      const projects = [
+        ['Garuda Boarding Health Day', 'G-FORCE & OSIS Bidang Kesehatan', 70, 'Program olahraga bersama mingguan dan budaya hidup sehat di asrama.'],
+        ['Garuda Buddy System', 'Tim Pendamping G-FORCE', 65, 'Pendampingan sukarela siswa baru selama masa adaptasi kehidupan berasrama.'],
+        ['Garuda Siaga UKS & Standarisasi Perlengkapan P3K', 'Fairuz Waliy & Kenzo Putra Wijaya', 75, 'Pendataan perlengkapan, stok obat/alat P3K, dan kesiapan ruang UKS.'],
+        ['Sinergi Dewan Kehormatan', 'OSIS Bidang Kesehatan & MPK', 40, 'Kolaborasi program kesehatan siswa serta penyelarasan aspirasi warga sekolah.'],
+        ['Dokumentasi Digital & Publikasi Kegiatan', 'Junaldi & Khaira Pradita', 65, 'Pengarsipan dokumentasi foto/video dan publikasi kegiatan PMR G-FORCE.']
+      ];
+
+      const defaultProjectAssignments = {
+        'Garuda Boarding Health Day': ['Zata Yumni Tarisa', 'Idrawan (OSIS Bidang Kesehatan)', 'Gusti Bagus Yoga Tantra W.', 'Jois Christiani Beukliu'],
+        'Garuda Buddy System': ['Athifa Kinaryoshi Nadine', 'Faisha Putri Huwaida', 'Keisya Marviona Benu', 'Marha Narini Zayra Bahsuan'],
+        'Garuda Siaga UKS & Standarisasi Perlengkapan P3K': ['Fairuz Waliy', 'Kenzo Putra Wijaya', 'Hafizah Zahirah Hadju', 'Muhammad Raziq Fahreza'],
+        'Sinergi Dewan Kehormatan': ['Idrawan (OSIS Bidang Kesehatan)', 'Syaloom Meylanie Evelyn H. (MPK)', 'Kenzo Putra Wijaya'],
+        'Dokumentasi Digital & Publikasi Kegiatan': ['Junaldi', 'Khaira Pradita', 'Faisha Putri Huwaida']
+      };
+
+      let projectAssignments = {
+        ...defaultProjectAssignments,
+        ...safeReadJSON(PROJECT_ASSIGNS_KEY, {})
+      };
+
+      const defaultInventory = [
+        { name: 'Tandu Lipat PMR', total: 3, used: 2, damaged: 0, note: '2 unit dipakai latihan, 1 unit tersedia.' },
+        { name: 'Tas Pertolongan Pertama', total: 4, used: 3, damaged: 1, note: '1 unit perlu perbaikan resleting/sekat.' }
+      ];
+
+      const defaultPurchases = [
+        { date: '2026-12-05', name: 'Kasa Steril & Plester Luka', qty: 5, unitPrice: 18000, note: 'Kebutuhan perlengkapan P3K & UKS.' },
+        { date: '2026-12-12', name: 'Alkohol 70% & Cairan Antiseptik', qty: 3, unitPrice: 24000, note: 'Persiapan latihan dan upacara.' }
+      ];
+
+      const defaultAnnouncements = [
+        {
+          title: 'Koordinasi Kesiapan Petugas Upacara & UKS',
+          date: '2026-12-17',
+          content: 'Seluruh petugas piket dan tim perlengkapan diharapkan mengecek kelengkapan tas P3K, tandu, serta jadwal tugas mingguan sebelum kegiatan dimulai.'
+        },
+        {
+          title: 'Latihan Gabungan Pertolongan Pertama',
+          date: '2026-12-17',
+          content: 'Fokus latihan pada pembalutan luka, pembidaian, dan alur pelaporan penanganan siswa di lingkungan sekolah.'
+        }
+      ];
+
+      const storedMain = safeReadJSON(DATA_KEY, {});
+      const data = {
+        inventory: Array.isArray(storedMain.inventory) ? storedMain.inventory : defaultInventory.map((x) => ({ ...x })),
+        purchases: Array.isArray(storedMain.purchases) ? storedMain.purchases : defaultPurchases.map((x) => ({ ...x })),
+        announcements: Array.isArray(storedMain.announcements) ? storedMain.announcements : defaultAnnouncements.map((x) => ({ ...x })),
+        attendance: Array.isArray(storedMain.attendance) ? storedMain.attendance : []
+      };
+
+      const saveMainData = () => safeWriteJSON(DATA_KEY, data);
+
+      // Inisialisasi Firebase App & Cloud Firestore
+      let db = null;
+      let firestoreReady = false;
+      const colRefs = {};
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        colRefs.members = collection(db, 'gforce_members');
+        colRefs.attendance = collection(db, 'gforce_attendance');
+        colRefs.inventory = collection(db, 'gforce_inventory');
+        colRefs.finances = collection(db, 'gforce_finances');
+        colRefs.projects = collection(db, 'gforce_projects');
+        colRefs.announcements = collection(db, 'gforce_announcements');
+        firestoreReady = true;
+        setSyncStatus('fallback', 'Firestore: Menyambung...');
+      } catch {
+        firestoreReady = false;
+        setSyncStatus('fallback', 'Mode Lokal (localStorage)');
+      }
+
+      const formatRupiah = (amount) => {
+        const num = Number(amount) || 0;
+        return `Rp ${Math.round(num).toLocaleString('id-ID')}`;
+      };
+
+      const computeFinanceTotal = () => {
+        return (Array.isArray(data.purchases) ? data.purchases : []).reduce((sum, item) => {
+          return sum + ((Number(item.qty) || 0) * (Number(item.unitPrice) || 0));
+        }, 0);
+      };
+
+      const renderAllViews = () => {
+        renderOverviewAndStatic();
+        renderMembers();
+        renderAttendance();
+        renderInventory();
+        renderFinance();
+        renderAnnouncements();
+        updateFinancePreview();
+      };
+
+      // Seed data awal otomatis jika koleksi Firestore masih kosong
+      async function seedFirestoreIfEmpty() {
+        if (!firestoreReady || !db) return false;
+        try {
+          const [invSnap, finSnap, annSnap, projSnap, memSnap] = await Promise.all([
+            getDocs(colRefs.inventory),
+            getDocs(colRefs.finances),
+            getDocs(colRefs.announcements),
+            getDocs(colRefs.projects),
+            getDocs(colRefs.members)
+          ]);
+
+          const tasks = [];
+
+          if (invSnap.empty) {
+            defaultInventory.forEach((item) => {
+              tasks.push(addDoc(colRefs.inventory, {
+                name: item.name,
+                total: Number(item.total) || 0,
+                used: Number(item.used) || 0,
+                damaged: Number(item.damaged) || 0,
+                note: item.note || '',
+                updatedAt: new Date().toISOString()
+              }));
+            });
+          }
+
+          if (finSnap.empty) {
+            defaultPurchases.forEach((p) => {
+              const qty = Number(p.qty) || 1;
+              const unitPrice = Number(p.unitPrice) || 0;
+              tasks.push(addDoc(colRefs.finances, {
+                date: p.date,
+                name: p.name,
+                qty,
+                unitPrice,
+                totalCost: qty * unitPrice,
+                note: p.note || '',
+                createdAt: new Date().toISOString()
+              }));
+            });
+          }
+
+          if (annSnap.empty) {
+            defaultAnnouncements.forEach((a) => {
+              tasks.push(addDoc(colRefs.announcements, {
+                title: a.title,
+                content: a.content,
+                date: a.date,
+                createdAt: new Date().toISOString()
+              }));
+            });
+          }
+
+          if (projSnap.empty) {
+            projects.forEach((p) => {
+              const docId = encodeURIComponent(p[0]);
+              tasks.push(setDoc(doc(colRefs.projects, docId), {
+                title: p[0],
+                team: p[1],
+                progress: p[2],
+                assignedMembers: projectAssignments[p[0]] || []
+              }, { merge: true }));
+            });
+          }
+
+          if (memSnap.empty) {
+            initialMembers.forEach((m) => {
+              const emailKey = encodeURIComponent(String(m[4] || '').toLowerCase());
+              tasks.push(setDoc(doc(colRefs.members, emailKey), {
+                name: m[0],
+                category: m[1],
+                role: m[2],
+                classBatch: m[3],
+                email: m[4],
+                isCustom: false
+              }, { merge: true }));
+            });
+          }
+
+          if (tasks.length > 0) {
+            await Promise.all(tasks);
+          }
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      // Pasang pendengar real-time onSnapshot ke seluruh koleksi Firestore
+      let liveErrorShown = false;
+      function subscribeRealtimeCollections() {
+        if (!firestoreReady || !db) return;
+
+        const handleSnapError = () => {
+          setSyncStatus('fallback', 'Mode Lokal (Fallback)');
+          if (!liveErrorShown) {
+            liveErrorShown = true;
+            showToast('Koneksi Firestore terbatas/terputus. Menggunakan penyimpanan lokal otomatis.', true);
+          }
+        };
+
+        const markLive = () => {
+          setSyncStatus('live', 'Firestore Real-Time');
+        };
+
+        // 1. Koleksi Anggota & Override
+        onSnapshot(colRefs.members, (snap) => {
+          markLive();
+          const nextCustom = [];
+          const nextOverrides = {};
+          const initialEmailSet = new Set(initialMembers.map((m) => String(m[4]).toLowerCase()));
+
+          snap.forEach((d) => {
+            const val = d.data() || {};
+            if (!val.email || !val.name) return;
+            const emailLower = String(val.email).toLowerCase();
+            if (initialEmailSet.has(emailLower)) {
+              nextOverrides[emailLower] = {
+                category: val.category || 'Anggota',
+                role: val.role || 'Anggota Aktif',
+                classBatch: val.classBatch || ''
+              };
+            } else {
+              nextCustom.push([
+                val.name,
+                val.category || 'Anggota',
+                val.role || 'Anggota Aktif',
+                val.classBatch || '',
+                val.email
+              ]);
+            }
+          });
+
+          customMembers = nextCustom;
+          memberOverrides = nextOverrides;
+          safeWriteJSON(CUSTOM_MEMBERS_KEY, customMembers);
+          safeWriteJSON(MEMBER_OVERRIDES_KEY, memberOverrides);
+          renderMembers();
+          renderOverviewAndStatic();
+        }, handleSnapError);
+
+        // 2. Koleksi Absensi
+        onSnapshot(colRefs.attendance, (snap) => {
+          markLive();
+          const rows = [];
+          snap.forEach((d) => {
+            const val = d.data() || {};
+            if (val.name && val.state) {
+              rows.push({
+                id: d.id,
+                date: val.date || '',
+                name: val.name,
+                state: val.state,
+                note: val.note || '',
+                createdAt: val.createdAt || ''
+              });
+            }
+          });
+          rows.sort((a, b) => String(a.createdAt || a.date).localeCompare(String(b.createdAt || b.date)));
+          data.attendance = rows;
+          saveMainData();
+          renderAttendance();
+        }, handleSnapError);
+
+        // 3. Koleksi Inventaris
+        onSnapshot(colRefs.inventory, (snap) => {
+          markLive();
+          const rows = [];
+          snap.forEach((d) => {
+            const val = d.data() || {};
+            if (val.name) {
+              rows.push({
+                id: d.id,
+                name: val.name,
+                total: Number(val.total) || 0,
+                used: Number(val.used) || 0,
+                damaged: Number(val.damaged) || 0,
+                note: val.note || ''
+              });
+            }
+          });
+          data.inventory = rows;
+          saveMainData();
+          renderInventory();
+          renderOverviewAndStatic();
+        }, handleSnapError);
+
+        // 4. Koleksi Keuangan Pembelian Perlengkapan
+        onSnapshot(colRefs.finances, (snap) => {
+          markLive();
+          const rows = [];
+          snap.forEach((d) => {
+            const val = d.data() || {};
+            if (val.name) {
+              rows.push({
+                id: d.id,
+                date: val.date || '',
+                name: val.name,
+                qty: Number(val.qty) || 1,
+                unitPrice: Number(val.unitPrice) || 0,
+                note: val.note || '',
+                createdAt: val.createdAt || ''
+              });
+            }
+          });
+          rows.sort((a, b) => String(b.createdAt || b.date).localeCompare(String(a.createdAt || a.date)));
+          data.purchases = rows;
+          saveMainData();
+          renderFinance();
+        }, handleSnapError);
+
+        // 5. Koleksi Proyek / Penugasan Tim
+        onSnapshot(colRefs.projects, (snap) => {
+          markLive();
+          const updatedAssigns = { ...projectAssignments };
+          snap.forEach((d) => {
+            const val = d.data() || {};
+            if (val.title && Array.isArray(val.assignedMembers)) {
+              updatedAssigns[val.title] = val.assignedMembers;
+            }
+          });
+          projectAssignments = updatedAssigns;
+          safeWriteJSON(PROJECT_ASSIGNS_KEY, projectAssignments);
+          renderOverviewAndStatic();
+        }, handleSnapError);
+
+        // 6. Koleksi Pengumuman
+        onSnapshot(colRefs.announcements, (snap) => {
+          markLive();
+          const rows = [];
+          snap.forEach((d) => {
+            const val = d.data() || {};
+            if (val.title && val.content) {
+              rows.push({
+                id: d.id,
+                title: val.title,
+                content: val.content,
+                date: val.date || '',
+                createdAt: val.createdAt || ''
+              });
+            }
+          });
+          rows.sort((a, b) => String(b.createdAt || b.date).localeCompare(String(a.createdAt || a.date)));
+          data.announcements = rows;
+          saveMainData();
+          renderAnnouncements();
+        }, handleSnapError);
+      }
+
+      // Render Beranda, Jadwal, Kalender & Proyek
+      function renderOverviewAndStatic() {
+        const allMembers = getAllMembers();
+        $('member-count').textContent = allMembers.length;
+        $('project-count').textContent = projects.length;
+        $('item-count').textContent = data.inventory.reduce((sum, i) => sum + Number(i.total || 0), 0);
+        if ($('finance-home-total')) {
+          $('finance-home-total').textContent = formatRupiah(computeFinanceTotal());
+        }
+
+        const attSelect = $('att-member');
+        const prevAtt = attSelect.value;
+        attSelect.replaceChildren();
+        allMembers.forEach((m) => {
+          const opt = createEl('option', '', m.name);
+          opt.value = m.name;
+          attSelect.appendChild(opt);
+        });
+        if (prevAtt && allMembers.some((m) => m.name === prevAtt)) {
+          attSelect.value = prevAtt;
+        }
+        const todayStr = new Date().toLocaleDateString('en-CA');
+        if (!$('att-date').value) $('att-date').value = todayStr;
+        if ($('fin-date') && !$('fin-date').value) $('fin-date').value = todayStr;
+
+        const schedEl = $('schedule');
+        schedEl.replaceChildren();
+        duties.forEach((d) => {
+          const card = createEl('article', 'bg-white border border-stone-200 rounded-2xl p-4 shadow-sm');
+          card.appendChild(createEl('span', 'inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-1 rounded-full mb-2', d[0]));
+          card.appendChild(createEl('p', 'text-xs sm:text-sm text-slate-600 leading-relaxed', d[1]));
+          schedEl.appendChild(card);
+        });
+
+        const calEl = $('calendar-list');
+        calEl.replaceChildren();
+        calendarEvents.forEach((c) => {
+          const card = createEl('article', 'bg-white border border-stone-200 rounded-2xl p-5 shadow-sm');
+          card.appendChild(createEl('span', 'inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-1 rounded-full mb-2.5', c[0]));
+          card.appendChild(createEl('h3', 'font-bold text-slate-900 text-sm sm:text-base mb-1.5', c[1]));
+          card.appendChild(createEl('p', 'text-xs sm:text-sm text-slate-600 leading-relaxed', c[2]));
+          calEl.appendChild(card);
+        });
+
+        const projEl = $('project-list');
+        projEl.replaceChildren();
+        const canManage = isPrivilegedUser(currentUser);
+        projects.forEach((p, idx) => {
+          const card = createEl('article', 'bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex flex-col');
+          const top = createEl('div', 'flex items-start justify-between gap-2 mb-2');
+          top.appendChild(createEl('span', 'inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-1 rounded-full', p[1]));
+          if (canManage) {
+            const btn = createEl('button', 'text-[11px] font-bold text-pmr-800 bg-pmr-50 hover:bg-pmr-100 border border-pmr-200 px-2.5 py-1 rounded-lg transition-colors shrink-0', 'Atur Anggota');
+            btn.type = 'button';
+            btn.addEventListener('click', () => openProjectAssignModal(idx));
+            top.appendChild(btn);
+          }
+          card.appendChild(top);
+          card.appendChild(createEl('h3', 'font-bold text-slate-900 text-base mb-1', p[0]));
+          card.appendChild(createEl('p', 'text-xs text-slate-600 mb-3 leading-relaxed', p[3]));
+
+          const assigned = Array.isArray(projectAssignments[p[0]]) ? projectAssignments[p[0]] : [];
+          const teamBox = createEl('div', 'mb-4 rounded-xl bg-stone-50 border border-stone-200 p-3 flex-1');
+          teamBox.appendChild(createEl('div', 'text-[11px] font-extrabold text-slate-700 mb-1.5', `Anggota Ditunjuk (${assigned.length})`));
+          if (assigned.length) {
+            const chips = createEl('div', 'flex flex-wrap gap-1.5');
+            assigned.forEach((memberName) => {
+              chips.appendChild(createEl('span', 'inline-block text-[11px] font-semibold bg-white text-slate-700 border border-stone-200 px-2 py-0.5 rounded-full', memberName));
+            });
+            teamBox.appendChild(chips);
+          } else {
+            teamBox.appendChild(createEl('p', 'text-[11px] text-slate-400 italic', 'Belum ada anggota yang ditugaskan.'));
+          }
+          card.appendChild(teamBox);
+
+          const barHead = createEl('div', 'flex justify-between text-xs font-semibold text-slate-600 mb-1.5');
+          barHead.appendChild(createEl('span', '', 'Progres Program'));
+          barHead.appendChild(createEl('strong', 'text-pmr-700', `${p[2]}%`));
+          card.appendChild(barHead);
+
+          const track = createEl('div', 'h-2.5 bg-stone-100 rounded-full overflow-hidden');
+          const fill = createEl('div', 'h-full bg-pmr-700 rounded-full');
+          fill.style.width = `${p[2]}%`;
+          track.appendChild(fill);
+          card.appendChild(track);
+
+          projEl.appendChild(card);
+        });
+      }
+
+      // Render Anggota
+      let activeMemberFilter = 'Semua';
+      const memberCategories = ['Semua', 'Pembina PMR', 'Pengurus Inti', 'Dewan Kehormatan', 'Sekbid', 'Anggota'];
+
+      function renderMembers() {
+        const filterWrap = $('member-filters');
+        filterWrap.replaceChildren();
+        memberCategories.forEach((cat) => {
+          const active = cat === activeMemberFilter;
+          const btn = createEl(
+            'button',
+            `px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+              active
+                ? 'bg-pmr-700 text-white border-pmr-700 shadow-sm'
+                : 'bg-white text-slate-600 border-stone-200 hover:bg-pmr-50 hover:text-pmr-700'
+            }`,
+            cat
+          );
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(active));
+          btn.addEventListener('click', () => {
+            activeMemberFilter = cat;
+            renderMembers();
+          });
+          filterWrap.appendChild(btn);
+        });
+
+        const listEl = $('member-list');
+        listEl.replaceChildren();
+        const canManage = isPrivilegedUser(currentUser);
+
+        getAllMembers()
+          .filter((m) => activeMemberFilter === 'Semua' || m.category === activeMemberFilter)
+          .forEach((m) => {
+            const card = createEl('article', 'bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex flex-col');
+            const top = createEl('div', 'flex items-center justify-between gap-2 mb-2.5');
+            top.appendChild(createEl('span', 'inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-1 rounded-full', m.category));
+            if (canManage) {
+              const editBtn = createEl('button', 'text-[11px] font-bold text-slate-700 hover:text-pmr-700 bg-stone-100 hover:bg-pmr-50 px-2.5 py-1 rounded-lg transition-colors', 'Edit');
+              editBtn.type = 'button';
+              editBtn.addEventListener('click', () => openEditMemberModal(m));
+              top.appendChild(editBtn);
+            }
+            card.appendChild(top);
+            card.appendChild(createEl('h3', 'font-bold text-slate-900 text-base mb-1', m.name));
+            card.appendChild(createEl('p', 'text-xs sm:text-sm text-slate-600 mb-2', `Jabatan: ${m.role}`));
+            card.appendChild(createEl('span', 'text-xs font-medium text-slate-500 mt-auto', `Angkatan / Kelas: ${m.classBatch}`));
+            listEl.appendChild(card);
+          });
+
+        $('member-count').textContent = getAllMembers().length;
+      }
+
+      // Render Absensi & Rekap
+      function renderAttendance() {
+        const listEl = $('attendance-list');
+        const summaryEl = $('attendance-summary');
+        const badgeEl = $('attendance-count-badge');
+        listEl.replaceChildren();
+        summaryEl.replaceChildren();
+
+        const counts = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
+        data.attendance.forEach((row) => {
+          if (Object.prototype.hasOwnProperty.call(counts, row.state)) {
+            counts[row.state] += 1;
+          }
+        });
+
+        ['Hadir', 'Izin', 'Sakit', 'Alpa'].forEach((label) => {
+          const box = createEl('div', 'bg-white border border-stone-200 rounded-2xl p-4 shadow-sm');
+          box.appendChild(createEl('strong', 'block text-2xl font-black text-pmr-700', String(counts[label])));
+          box.appendChild(createEl('span', 'text-xs font-medium text-slate-500', label));
+          summaryEl.appendChild(box);
+        });
+
+        if (badgeEl) {
+          badgeEl.textContent = `${data.attendance.length} catatan`;
+        }
+
+        if (!data.attendance.length) {
+          listEl.appendChild(createEl('p', 'text-sm text-slate-500 p-2', 'Belum ada catatan kehadiran. Gunakan formulir di samping untuk mencatat kehadiran.'));
+          return;
+        }
+
+        data.attendance.slice().reverse().forEach((a) => {
+          const item = createEl('div', 'border border-stone-200 rounded-xl p-3.5 bg-stone-50/80');
+          item.appendChild(createEl('div', 'font-bold text-sm text-slate-900', a.name));
+          item.appendChild(createEl('div', 'text-xs font-semibold text-pmr-800 mt-0.5', `${a.date} • ${a.state}`));
+          if (a.note) item.appendChild(createEl('p', 'text-xs text-slate-600 mt-1', a.note));
+          listEl.appendChild(item);
+        });
+      }
+
+      // Render Inventaris
+      function renderInventory() {
+        const listEl = $('inventory-list');
+        listEl.replaceChildren();
+
+        if (!data.inventory.length) {
+          listEl.appendChild(createEl('p', 'text-sm text-slate-500 bg-white border border-stone-200 rounded-2xl p-5', 'Belum ada perlengkapan inventaris tercatat.'));
+        } else {
+          data.inventory.forEach((item, idx) => {
+            const total = Number(item.total) || 0;
+            const used = Number(item.used) || 0;
+            const damaged = Number(item.damaged) || 0;
+            const available = Math.max(0, total - used);
+
+            const card = createEl('article', 'bg-white border border-stone-200 rounded-2xl p-5 shadow-sm');
+            const head = createEl('div', 'flex items-start justify-between gap-2 mb-2');
+            head.appendChild(createEl('h3', 'font-bold text-slate-900 text-base', item.name));
+            const delBtn = createEl('button', 'text-xs font-bold bg-pmr-50 text-pmr-700 hover:bg-pmr-100 px-2.5 py-1 rounded-lg transition-colors shrink-0', 'Hapus');
+            delBtn.type = 'button';
+            delBtn.addEventListener('click', async () => {
+              const removed = data.inventory.splice(idx, 1)[0];
+              saveMainData();
+              renderInventory();
+              renderOverviewAndStatic();
+              if (firestoreReady && db && removed && removed.id) {
+                try {
+                  await deleteDoc(doc(colRefs.inventory, removed.id));
+                } catch {
+                  // tetap tersimpan secara lokal
+                }
+              }
+              showToast('Perlengkapan dihapus.');
+            });
+            head.appendChild(delBtn);
+            card.appendChild(head);
+
+            if (item.note) {
+              card.appendChild(createEl('p', 'text-xs text-slate-600 mb-3', item.note));
+            }
+            card.appendChild(createEl('p', 'text-xs font-bold text-slate-800', `${total} total • ${used} dipakai • ${available} tersedia • ${damaged} rusak`));
+            listEl.appendChild(card);
+          });
+        }
+
+        $('item-count').textContent = data.inventory.reduce((sum, i) => sum + Number(i.total || 0), 0);
+      }
+
+      // Render Keuangan Pembelian Perlengkapan
+      const updateFinancePreview = () => {
+        const qtyInput = $('fin-qty');
+        const priceInput = $('fin-price');
+        const previewEl = $('fin-preview-total');
+        if (!qtyInput || !priceInput || !previewEl) return;
+        const qty = Math.max(0, Number(qtyInput.value) || 0);
+        const price = Math.max(0, Number(priceInput.value) || 0);
+        previewEl.textContent = formatRupiah(qty * price);
+      };
+
+      function renderFinance() {
+        const listEl = $('finance-list');
+        const totalEl = $('finance-total-expense');
+        const badgeEl = $('finance-item-badge');
+        if (!listEl || !totalEl || !badgeEl) return;
+
+        listEl.replaceChildren();
+        const purchases = Array.isArray(data.purchases) ? data.purchases : [];
+        const grandTotal = computeFinanceTotal();
+
+        totalEl.textContent = formatRupiah(grandTotal);
+        if ($('finance-home-total')) {
+          $('finance-home-total').textContent = formatRupiah(grandTotal);
+        }
+        badgeEl.textContent = `${purchases.length} transaksi`;
+
+        if (!purchases.length) {
+          listEl.appendChild(createEl('p', 'text-sm text-slate-500 p-2', 'Belum ada catatan pembelian perlengkapan.'));
+          return;
+        }
+
+        purchases.forEach((p, idx) => {
+          const qty = Number(p.qty) || 1;
+          const unitPrice = Number(p.unitPrice) || 0;
+          const subtotal = qty * unitPrice;
+
+          const card = createEl('article', 'border border-stone-200 rounded-2xl p-4 bg-stone-50/70 space-y-2');
+          const top = createEl('div', 'flex items-start justify-between gap-2');
+          const left = createEl('div', '');
+          left.appendChild(createEl('span', 'inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-0.5 rounded-full mb-1', p.date || '-'));
+          left.appendChild(createEl('h4', 'font-bold text-slate-900 text-sm sm:text-base', p.name));
+          top.appendChild(left);
+
+          const delBtn = createEl('button', 'text-xs font-bold bg-pmr-50 text-pmr-700 hover:bg-pmr-100 px-2.5 py-1 rounded-lg transition-colors shrink-0', 'Hapus');
+          delBtn.type = 'button';
+          delBtn.addEventListener('click', async () => {
+            const removed = data.purchases.splice(idx, 1)[0];
+            saveMainData();
+            renderFinance();
+            if (firestoreReady && db && removed && removed.id) {
+              try {
+                await deleteDoc(doc(colRefs.finances, removed.id));
+              } catch {
+                // tetap tersimpan secara lokal
+              }
+            }
+            showToast('Catatan pembelian dihapus.');
+          });
+          top.appendChild(delBtn);
+          card.appendChild(top);
+
+          card.appendChild(createEl('p', 'text-xs font-bold text-slate-800', `${qty} unit × ${formatRupiah(unitPrice)} = ${formatRupiah(subtotal)}`));
+          if (p.note) {
+            card.appendChild(createEl('p', 'text-xs text-slate-600', p.note));
+          }
+          listEl.appendChild(card);
+        });
+      }
+
+      // Render Pengumuman
+      function renderAnnouncements() {
+        const listEl = $('announcement-list');
+        listEl.replaceChildren();
+
+        if (!data.announcements.length) {
+          listEl.appendChild(createEl('p', 'text-sm text-slate-500 bg-white border border-stone-200 rounded-2xl p-5', 'Belum ada pengumuman resmi.'));
+          return;
+        }
+
+        data.announcements.forEach((a, idx) => {
+          const card = createEl('article', 'bg-white border border-stone-200 rounded-2xl p-5 shadow-sm');
+          const head = createEl('div', 'flex items-center justify-between gap-2 mb-2');
+          head.appendChild(createEl('span', 'inline-block text-[11px] font-bold bg-pmr-50 text-pmr-800 px-2.5 py-1 rounded-full', a.date));
+          const delBtn = createEl('button', 'text-xs font-bold bg-pmr-50 text-pmr-700 hover:bg-pmr-100 px-2.5 py-1 rounded-lg transition-colors', 'Hapus');
+          delBtn.type = 'button';
+          delBtn.addEventListener('click', async () => {
+            const removed = data.announcements.splice(idx, 1)[0];
+            saveMainData();
+            renderAnnouncements();
+            if (firestoreReady && db && removed && removed.id) {
+              try {
+                await deleteDoc(doc(colRefs.announcements, removed.id));
+              } catch {
+                // tetap tersimpan secara lokal
+              }
+            }
+            showToast('Pengumuman dihapus.');
+          });
+          head.appendChild(delBtn);
+          card.appendChild(head);
+          card.appendChild(createEl('h3', 'font-bold text-slate-900 text-base mb-1', a.title));
+          card.appendChild(createEl('p', 'text-xs sm:text-sm text-slate-600 whitespace-pre-line leading-relaxed', a.content));
+          listEl.appendChild(card);
+        });
+      }
+
+      // Submit Formulir Portal + Sinkronisasi Firestore
+      $('attendance-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const entry = {
+          date: $('att-date').value,
+          name: $('att-member').value,
+          state: $('att-status').value,
+          note: $('att-note').value.trim().slice(0, 200),
+          createdAt: new Date().toISOString()
+        };
+        data.attendance.push(entry);
+        if (data.attendance.length > 250) data.attendance.shift();
+        saveMainData();
+        renderAttendance();
+        $('att-note').value = '';
+
+        if (firestoreReady && db) {
+          try {
+            const docRef = await addDoc(colRefs.attendance, entry);
+            entry.id = docRef.id;
+            saveMainData();
+          } catch {
+            // fallback lokal aktif
+          }
+        }
+        showToast('Kehadiran tersimpan.');
+      });
+
+      $('inventory-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        const total = Number(f.get('total'));
+        const used = Number(f.get('used'));
+        const damaged = Number(f.get('damaged'));
+        if (![total, used, damaged].every((n) => Number.isInteger(n) && n >= 0 && n <= 10000) || used > total || damaged > total) {
+          showToast('Jumlah tidak valid. Dipakai dan rusak tidak boleh melebihi total.', true);
+          return;
+        }
+        const name = String(f.get('name') || '').trim().slice(0, 100);
+        if (!name) {
+          showToast('Nama perlengkapan wajib diisi.', true);
+          return;
+        }
+        const newItem = {
+          name,
+          total,
+          used,
+          damaged,
+          note: String(f.get('note') || '').trim().slice(0, 200),
+          updatedAt: new Date().toISOString()
+        };
+        data.inventory.push(newItem);
+        saveMainData();
+        renderInventory();
+        renderOverviewAndStatic();
+        e.currentTarget.reset();
+
+        if (firestoreReady && db) {
+          try {
+            const docRef = await addDoc(colRefs.inventory, newItem);
+            newItem.id = docRef.id;
+            saveMainData();
+          } catch {
+            // fallback lokal aktif
+          }
+        }
+        showToast('Inventaris tersimpan.');
+      });
+
+      $('fin-qty').addEventListener('input', updateFinancePreview);
+      $('fin-price').addEventListener('input', updateFinancePreview);
+
+      $('finance-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        const name = String(f.get('name') || '').trim().slice(0, 100);
+        const qty = Number(f.get('qty'));
+        const unitPrice = Number(f.get('price'));
+        const date = String(f.get('date') || '').trim() || new Date().toLocaleDateString('en-CA');
+        const note = String(f.get('note') || '').trim().slice(0, 200);
+
+        if (!name) {
+          showToast('Nama perlengkapan wajib diisi.', true);
+          return;
+        }
+        if (!Number.isInteger(qty) || qty < 1 || qty > 10000) {
+          showToast('Jumlah unit minimal 1.', true);
+          return;
+        }
+        if (!Number.isFinite(unitPrice) || unitPrice < 0 || unitPrice > 1000000000) {
+          showToast('Harga satuan tidak valid.', true);
+          return;
+        }
+
+        const newPurchase = {
+          date,
+          name,
+          qty,
+          unitPrice: Math.round(unitPrice),
+          totalCost: qty * Math.round(unitPrice),
+          note,
+          createdAt: new Date().toISOString()
+        };
+        data.purchases.unshift(newPurchase);
+        if (data.purchases.length > 300) data.purchases.pop();
+        saveMainData();
+        renderFinance();
+        e.currentTarget.reset();
+        $('fin-date').value = new Date().toLocaleDateString('en-CA');
+        $('fin-qty').value = '1';
+        updateFinancePreview();
+
+        if (firestoreReady && db) {
+          try {
+            const docRef = await addDoc(colRefs.finances, newPurchase);
+            newPurchase.id = docRef.id;
+            saveMainData();
+          } catch {
+            // fallback lokal aktif
+          }
+        }
+        showToast('Pembelian perlengkapan tersimpan.');
+      });
+
+      $('announcement-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        const title = String(f.get('title') || '').trim();
+        const content = String(f.get('content') || '').trim();
+        if (!title || !content) {
+          showToast('Judul dan isi pengumuman wajib diisi.', true);
+          return;
+        }
+        const newAnn = {
+          title: title.slice(0, 120),
+          content: content.slice(0, 2000),
+          date: new Date().toLocaleDateString('en-CA'),
+          createdAt: new Date().toISOString()
+        };
+        data.announcements.unshift(newAnn);
+        saveMainData();
+        renderAnnouncements();
+        e.currentTarget.reset();
+
+        if (firestoreReady && db) {
+          try {
+            const docRef = await addDoc(colRefs.announcements, newAnn);
+            newAnn.id = docRef.id;
+            saveMainData();
+          } catch {
+            // fallback lokal aktif
+          }
+        }
+        showToast('Pengumuman dipublikasikan.');
+      });
+
+      // Hash kata sandi (SHA-256 dengan fallback)
+      async function hashPassword(text) {
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const encoder = new TextEncoder();
+            const buf = await window.crypto.subtle.digest('SHA-256', encoder.encode(text));
+            return Array.from(new Uint8Array(buf))
+              .map((b) => b.toString(16).padStart(2, '0'))
+              .join('');
+          }
+        } catch {
+          // fallback
+        }
+        let h = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fb-' + (h >>> 0).toString(16).padStart(8, '0');
+      }
+
+      const loadPwMap = () => {
+        const m = safeReadJSON(PW_STORAGE_KEY, {});
+        return m && typeof m === 'object' ? m : {};
+      };
+
+      async function verifyPassword(emailLower, inputPw) {
+        const pwMap = loadPwMap();
+        const storedHash = pwMap[emailLower];
+        const inputHash = await hashPassword(inputPw);
+        if (storedHash) return storedHash === inputHash;
+        const defaultHash = await hashPassword(DEFAULT_PASSWORD);
+        return inputHash === defaultHash;
+      }
+
+      // Sinkronisasi pilihan peran pada halaman login
+      const roleSelectEl = $('login-role');
+      const syncRoleSelection = (roleVal) => {
+        activeLoginRole = roleVal;
+        if (roleSelectEl && roleSelectEl.value !== roleVal) {
+          roleSelectEl.value = roleVal;
+        }
+      };
+      if (roleSelectEl) {
+        roleSelectEl.addEventListener('change', (e) => {
+          syncRoleSelection(e.target.value);
+        });
+      }
+
+      // Mode Cepat Pakai per Peran
+      document.querySelectorAll('.quick-login-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const roleVal = btn.dataset.quickRole || 'Anggota';
+          syncRoleSelection(roleVal);
+          const all = getAllMembers();
+          let targetMember = null;
+          if (roleVal === 'Pembina') {
+            targetMember = all.find((m) => m.category === 'Pembina PMR') || all[0];
+          } else if (roleVal === 'Pengurus Inti') {
+            targetMember = all.find((m) => m.category === 'Pengurus Inti') || all[1] || all[0];
+          } else {
+            targetMember = all.find((m) => m.category === 'Anggota') || all[all.length - 1] || all[0];
+          }
+          if (targetMember) {
+            $('login-error').classList.add('hidden');
+            setLoggedInUI(targetMember, roleVal);
+            showToast(`Mode cepat pakai aktif: ${roleVal} (${targetMember.name.split(',')[0]}).`);
+          }
+        });
+      });
+
+      function setLoggedInUI(memberObj, chosenRole = activeLoginRole) {
+        currentUser = {
+          ...memberObj,
+          loginRole: chosenRole
+        };
+        try {
+          localStorage.setItem(SESSION_KEY, JSON.stringify({
+            email: memberObj.email,
+            role: chosenRole
+          }));
+        } catch {
+          // abaikan
+        }
+
+        $('login-screen').classList.add('hidden');
+        $('portal-app').classList.remove('hidden');
+
+        const shortName = memberObj.name.split(',')[0];
+        $('current-user-greeting').textContent = `${shortName} • ${chosenRole}`;
+        $('pw-modal-user').textContent = `${memberObj.name} (${memberObj.email})`;
+
+        const canManage = isPrivilegedUser(currentUser);
+        $('add-member-in-portal-btn').classList.toggle('hidden', !canManage);
+
+        renderAllViews();
+        setActivePage(activePage, false);
+      }
+
+      function setLoggedOutUI() {
+        currentUser = null;
+        try {
+          localStorage.removeItem(SESSION_KEY);
+        } catch {
+          // abaikan
+        }
+        $('portal-app').classList.add('hidden');
+        $('login-screen').classList.remove('hidden');
+        $('add-member-in-portal-btn').classList.add('hidden');
+        $('login-password').value = '';
+      }
+
+      // Direktori email di modal login
+      function renderEmailDirectory() {
+        const listEl = $('email-directory-list');
+        if (!listEl) return;
+        listEl.replaceChildren();
+
+        getAllMembers().forEach((m) => {
+          const btn = createEl('button', 'w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 p-3 rounded-xl bg-stone-50 hover:bg-pmr-50 border border-stone-200 hover:border-pmr-200 transition-colors');
+          btn.type = 'button';
+
+          const left = createEl('div', 'min-w-0');
+          left.appendChild(createEl('div', 'font-bold text-xs sm:text-sm text-slate-900 truncate', m.name));
+          left.appendChild(createEl('div', 'text-[11px] font-medium text-pmr-700 truncate', m.email));
+          btn.appendChild(left);
+
+          btn.appendChild(createEl('span', 'text-[10px] font-bold bg-white text-slate-700 border border-stone-200 px-2 py-0.5 rounded-full self-start sm:self-center shrink-0', `${m.category} • ${m.classBatch}`));
+
+          btn.addEventListener('click', () => {
+            $('login-email').value = m.email;
+            if (m.category === 'Pembina PMR') {
+              syncRoleSelection('Pembina');
+            } else if (m.category === 'Pengurus Inti') {
+              syncRoleSelection('Pengurus Inti');
+            } else {
+              syncRoleSelection('Anggota');
+            }
+            $('login-error').classList.add('hidden');
+            $('email-list-modal').classList.add('hidden');
+            $('email-list-modal').classList.remove('flex');
+            $('login-password').focus();
+            showToast(`Email ${m.email} dipilih.`);
+          });
+          listEl.appendChild(btn);
+        });
+      }
+
+      // Modal Tambah Anggota Baru
+      const openRegisterModal = () => {
+        if (!isPrivilegedUser(currentUser)) {
+          showToast('Hanya Pembina dan Pengurus Inti yang dapat menambah anggota.', true);
+          return;
+        }
+        $('register-form').reset();
+        $('reg-role').value = 'Anggota Aktif';
+        $('reg-email').dataset.manual = '';
+        $('reg-error').classList.add('hidden');
+        $('register-modal').classList.remove('hidden');
+        $('register-modal').classList.add('flex');
+      };
+
+      const closeRegisterModal = () => {
+        $('register-modal').classList.add('hidden');
+        $('register-modal').classList.remove('flex');
+      };
+
+      $('add-member-in-portal-btn').addEventListener('click', openRegisterModal);
+      $('close-register-modal-btn').addEventListener('click', closeRegisterModal);
+      $('cancel-register-modal-btn').addEventListener('click', closeRegisterModal);
+      $('register-modal').addEventListener('click', (e) => {
+        if (e.target === $('register-modal')) closeRegisterModal();
+      });
+
+      const suggestEmailFromName = (rawName) => {
+        const cleaned = String(rawName || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, '');
+        return cleaned ? `${cleaned}G-force@gmail.com` : '';
+      };
+
+      $('reg-name').addEventListener('input', (e) => {
+        const emailField = $('reg-email');
+        if (!emailField.dataset.manual) {
+          emailField.value = suggestEmailFromName(e.target.value);
+        }
+      });
+      $('reg-email').addEventListener('input', () => {
+        $('reg-email').dataset.manual = $('reg-email').value.trim() ? '1' : '';
+      });
+
+      $('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isPrivilegedUser(currentUser)) {
+          showToast('Akses ditolak. Hanya Pembina dan Pengurus Inti yang diizinkan.', true);
+          return;
+        }
+        const errBox = $('reg-error');
+        const name = $('reg-name').value.trim().slice(0, 100);
+        const cat = $('reg-cat').value;
+        const role = $('reg-role').value.trim().slice(0, 60) || 'Anggota Aktif';
+        const cls = $('reg-class').value.trim().slice(0, 35);
+        const email = $('reg-email').value.trim().slice(0, 100);
+        const customPw = $('reg-password').value;
+
+        if (!name || !cls || !email) {
+          errBox.textContent = 'Nama lengkap, angkatan/kelas, dan email wajib diisi.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (getAllMembers().some((m) => m.email.toLowerCase() === email.toLowerCase())) {
+          errBox.textContent = 'Email sudah terdaftar. Gunakan email lain.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (customPw && customPw.length < 6) {
+          errBox.textContent = 'Kata sandi minimal 6 karakter.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const tuple = [name, cat, role, cls, email];
+        customMembers.push(tuple);
+        safeWriteJSON(CUSTOM_MEMBERS_KEY, customMembers);
+
+        if (customPw) {
+          const pwMap = loadPwMap();
+          pwMap[email.toLowerCase()] = await hashPassword(customPw);
+          safeWriteJSON(PW_STORAGE_KEY, pwMap);
+        }
+
+        if (firestoreReady && db) {
+          try {
+            const emailKey = encodeURIComponent(email.toLowerCase());
+            await setDoc(doc(colRefs.members, emailKey), {
+              name,
+              category: cat,
+              role,
+              classBatch: cls,
+              email,
+              isCustom: true
+            }, { merge: true });
+          } catch {
+            // fallback lokal aktif
+          }
+        }
+
+        renderMembers();
+        renderOverviewAndStatic();
+        closeRegisterModal();
+        showToast(`${name} berhasil ditambahkan.`);
+      });
+
+      // Modal Edit Anggota
+      const openEditMemberModal = (memberObj) => {
+        if (!isPrivilegedUser(currentUser)) {
+          showToast('Hanya Pembina dan Pengurus Inti yang dapat mengedit anggota.', true);
+          return;
+        }
+        $('edit-member-name').textContent = memberObj.name;
+        $('edit-member-email').value = memberObj.email.toLowerCase();
+        $('edit-member-cat').value = memberObj.category;
+        $('edit-member-role').value = memberObj.role;
+        $('edit-member-class').value = memberObj.classBatch;
+        $('edit-member-modal').classList.remove('hidden');
+        $('edit-member-modal').classList.add('flex');
+      };
+
+      const closeEditMemberModal = () => {
+        $('edit-member-modal').classList.add('hidden');
+        $('edit-member-modal').classList.remove('flex');
+      };
+
+      $('close-edit-member-btn').addEventListener('click', closeEditMemberModal);
+      $('cancel-edit-member-btn').addEventListener('click', closeEditMemberModal);
+      $('edit-member-modal').addEventListener('click', (e) => {
+        if (e.target === $('edit-member-modal')) closeEditMemberModal();
+      });
+
+      $('edit-member-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isPrivilegedUser(currentUser)) {
+          showToast('Akses ditolak. Hanya Pembina dan Pengurus Inti yang diizinkan.', true);
+          return;
+        }
+        const emailLower = $('edit-member-email').value.toLowerCase();
+        const category = $('edit-member-cat').value;
+        const role = $('edit-member-role').value.trim().slice(0, 60) || 'Anggota Aktif';
+        const classBatch = $('edit-member-class').value.trim().slice(0, 35);
+
+        memberOverrides[emailLower] = { category, role, classBatch };
+        safeWriteJSON(MEMBER_OVERRIDES_KEY, memberOverrides);
+
+        if (currentUser && currentUser.email.toLowerCase() === emailLower) {
+          currentUser = { ...currentUser, category, role, classBatch };
+          $('add-member-in-portal-btn').classList.toggle('hidden', !isPrivilegedUser(currentUser));
+        }
+
+        if (firestoreReady && db) {
+          try {
+            const emailKey = encodeURIComponent(emailLower);
+            await setDoc(doc(colRefs.members, emailKey), {
+              category,
+              role,
+              classBatch,
+              email: emailLower
+            }, { merge: true });
+          } catch {
+            // fallback lokal aktif
+          }
+        }
+
+        renderMembers();
+        closeEditMemberModal();
+        showToast('Data anggota diperbarui.');
+      });
+
+      // Modal Penugasan Anggota Proyek
+      const openProjectAssignModal = (projectIdx) => {
+        if (!isPrivilegedUser(currentUser)) {
+          showToast('Hanya Pembina dan Pengurus Inti yang dapat mengatur anggota proyek.', true);
+          return;
+        }
+        const proj = projects[projectIdx];
+        if (!proj) return;
+        const projName = proj[0];
+        const currentAssigned = new Set(Array.isArray(projectAssignments[projName]) ? projectAssignments[projName] : []);
+
+        $('project-assign-index').value = String(projectIdx);
+        $('project-assign-title').textContent = projName;
+
+        const container = $('project-member-checkboxes');
+        container.replaceChildren();
+        getAllMembers().forEach((m) => {
+          const label = createEl('label', 'flex items-center justify-between gap-2 p-2 rounded-xl bg-white border border-stone-200 hover:border-pmr-300 cursor-pointer text-xs');
+          const left = createEl('div', 'flex items-center gap-2.5 min-w-0');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.value = m.name;
+          cb.checked = currentAssigned.has(m.name);
+          cb.className = 'rounded border-stone-300 text-pmr-700 focus:ring-pmr-700';
+          left.appendChild(cb);
+          left.appendChild(createEl('span', 'font-semibold text-slate-800 truncate', m.name));
+          label.appendChild(left);
+          label.appendChild(createEl('span', 'text-[10px] font-bold bg-pmr-50 text-pmr-800 px-2 py-0.5 rounded-full shrink-0', m.category));
+          container.appendChild(label);
+        });
+
+        $('project-assign-modal').classList.remove('hidden');
+        $('project-assign-modal').classList.add('flex');
+      };
+
+      const closeProjectAssignModal = () => {
+        $('project-assign-modal').classList.add('hidden');
+        $('project-assign-modal').classList.remove('flex');
+      };
+
+      $('close-project-assign-btn').addEventListener('click', closeProjectAssignModal);
+      $('cancel-project-assign-btn').addEventListener('click', closeProjectAssignModal);
+      $('project-assign-modal').addEventListener('click', (e) => {
+        if (e.target === $('project-assign-modal')) closeProjectAssignModal();
+      });
+
+      $('project-assign-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isPrivilegedUser(currentUser)) {
+          showToast('Akses ditolak.', true);
+          return;
+        }
+        const idx = Number($('project-assign-index').value);
+        const proj = projects[idx];
+        if (!proj) return;
+        const selected = Array.from($('project-member-checkboxes').querySelectorAll('input[type="checkbox"]:checked')).map((el) => el.value);
+        projectAssignments[proj[0]] = selected;
+        safeWriteJSON(PROJECT_ASSIGNS_KEY, projectAssignments);
+
+        if (firestoreReady && db) {
+          try {
+            const docId = encodeURIComponent(proj[0]);
+            await setDoc(doc(colRefs.projects, docId), {
+              title: proj[0],
+              team: proj[1],
+              progress: proj[2],
+              assignedMembers: selected
+            }, { merge: true });
+          } catch {
+            // fallback lokal aktif
+          }
+        }
+
+        renderOverviewAndStatic();
+        closeProjectAssignModal();
+        showToast(`Anggota proyek "${proj[0]}" diperbarui.`);
+      });
+
+      // Tombol sinkronisasi manual di header
+      if ($('sync-status-btn')) {
+        $('sync-status-btn').addEventListener('click', async () => {
+          if (!firestoreReady || !db) {
+            showToast('Sedang menggunakan penyimpanan lokal (localStorage).');
+            return;
+          }
+          setSyncStatus('fallback', 'Menyinkronkan...');
+          await seedFirestoreIfEmpty();
+          setSyncStatus('live', 'Firestore Real-Time');
+          showToast('Sinkronisasi Firestore g-force-konsel aktif.');
+        });
+      }
+
+      // Login, Email List, Logout & Ganti Kata Sandi
+      $('toggle-login-pw').addEventListener('click', () => {
+        const input = $('login-password');
+        const isPw = input.type === 'password';
+        input.type = isPw ? 'text' : 'password';
+        $('eye-icon-open').classList.toggle('hidden', isPw);
+        $('eye-icon-closed').classList.toggle('hidden', !isPw);
+      });
+
+      $('open-email-list-btn').addEventListener('click', () => {
+        renderEmailDirectory();
+        $('email-list-modal').classList.remove('hidden');
+        $('email-list-modal').classList.add('flex');
+      });
+      $('close-email-list-btn').addEventListener('click', () => {
+        $('email-list-modal').classList.add('hidden');
+        $('email-list-modal').classList.remove('flex');
+      });
+      $('email-list-modal').addEventListener('click', (e) => {
+        if (e.target === $('email-list-modal')) {
+          $('email-list-modal').classList.add('hidden');
+          $('email-list-modal').classList.remove('flex');
+        }
+      });
+
+      $('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const chosenRole = $('login-role') ? $('login-role').value : activeLoginRole;
+        syncRoleSelection(chosenRole);
+        const emailLower = $('login-email').value.trim().toLowerCase();
+        const pwInput = $('login-password').value;
+        const errBox = $('login-error');
+
+        const found = getAllMembers().find((m) => m.email.toLowerCase() === emailLower);
+        if (!found) {
+          errBox.textContent = 'Email G-FORCE tidak ditemukan. Klik "Cari Email Anggota Terdaftar" atau gunakan Mode Cepat Pakai.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const ok = await verifyPassword(emailLower, pwInput);
+        if (!ok) {
+          errBox.textContent = 'Kata sandi salah. Sandi awal semua akun adalah "pmr garuda".';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        errBox.classList.add('hidden');
+        setLoggedInUI(found, chosenRole);
+        showToast(`Masuk sebagai ${chosenRole} (${found.name.split(',')[0]}).`);
+      });
+
+      $('logout-btn').addEventListener('click', () => {
+        setLoggedOutUI();
+        showToast('Anda keluar dari portal.');
+      });
+
+      const openPwModal = () => {
+        $('change-password-form').reset();
+        $('pw-error').classList.add('hidden');
+        $('password-modal').classList.remove('hidden');
+        $('password-modal').classList.add('flex');
+      };
+      const closePwModal = () => {
+        $('password-modal').classList.add('hidden');
+        $('password-modal').classList.remove('flex');
+      };
+
+      $('open-pw-modal-btn').addEventListener('click', openPwModal);
+      $('close-pw-modal-btn').addEventListener('click', closePwModal);
+      $('cancel-pw-modal-btn').addEventListener('click', closePwModal);
+      $('password-modal').addEventListener('click', (e) => {
+        if (e.target === $('password-modal')) closePwModal();
+      });
+
+      $('change-password-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+        const errBox = $('pw-error');
+        const oldPw = $('old-password').value;
+        const newPw = $('new-password').value;
+        const confirmPw = $('confirm-password').value;
+        const emailLower = currentUser.email.toLowerCase();
+
+        if (!(await verifyPassword(emailLower, oldPw))) {
+          errBox.textContent = 'Kata sandi lama tidak sesuai.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (newPw.length < 6) {
+          errBox.textContent = 'Kata sandi baru minimal 6 karakter.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (newPw !== confirmPw) {
+          errBox.textContent = 'Konfirmasi kata sandi baru tidak cocok.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const pwMap = loadPwMap();
+        pwMap[emailLower] = await hashPassword(newPw);
+        safeWriteJSON(PW_STORAGE_KEY, pwMap);
+        closePwModal();
+        showToast('Kata sandi berhasil diperbarui.');
+      });
+
+      // Render awal & pemulihan sesi lokal
+      renderAllViews();
+
+      const savedSession = safeReadJSON(SESSION_KEY, null);
+      if (savedSession && savedSession.email) {
+        const memberMatch = getAllMembers().find((m) => m.email.toLowerCase() === String(savedSession.email).toLowerCase());
+        if (memberMatch) {
+          const restoredRole = ['Pembina', 'Pengurus Inti', 'Anggota'].includes(savedSession.role) ? savedSession.role : 'Anggota';
+          syncRoleSelection(restoredRole);
+          setLoggedInUI(memberMatch, restoredRole);
+        } else {
+          setLoggedOutUI();
+        }
+      } else {
+        setLoggedOutUI();
+      }
+
+      // Jalankan seed otomatis & listener real-time Firestore
+      if (firestoreReady && db) {
+        seedFirestoreIfEmpty().finally(() => {
+          subscribeRealtimeCollections();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

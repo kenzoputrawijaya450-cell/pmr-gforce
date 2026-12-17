@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal PMR G-FORCE | SMA Unggul Garuda Konawe Selatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-overlay: rgba(15, 23, 42, 0.72);
+      --bg-image: url("./background-pmr.png");
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(127, 29, 29, 0.58) 55%, rgba(15, 23, 42, 0.82) 100%),
+        var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-light {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-500 selection:text-white">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass-card border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#beranda" class="flex items-center gap-3">
+        <!-- 2 Logo di Navbar: Logo Sekolah & Logo PMR -->
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-xl bg-white/95 p-1 flex items-center justify-center shadow-md overflow-hidden">
+            <img
+              src="https://smaunggulgaruda.kemdiktisaintek.go.id/img/logo-sma-unggul.png"
+              data-fallback="./logo-sekolah.png"
+              alt="Logo SMA Unggul Garuda"
+              class="w-full h-full object-contain"
+              onerror="if (this.dataset.fallback && this.src !== new URL(this.dataset.fallback, location.href).href) { this.src = this.dataset.fallback; } else { this.style.display='none'; this.nextElementSibling.style.display='flex'; }"
+            />
+            <span class="hidden w-full h-full items-center justify-center text-[10px] font-extrabold text-slate-800">SUG</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-white/95 p-1 flex items-center justify-center shadow-md overflow-hidden">
+            <img
+              src="https://pmiacehbesar.com/images/logopmi.png"
+              data-fallback="./logo-pmr.png"
+              alt="Logo PMR G-FORCE"
+              class="w-full h-full object-contain"
+              onerror="if (this.dataset.fallback && this.src !== new URL(this.dataset.fallback, location.href).href) { this.src = this.dataset.fallback; } else { this.style.display='none'; this.nextElementSibling.style.display='flex'; }"
+            />
+            <span class="hidden w-full h-full items-center justify-center text-base font-extrabold text-rose-600">+</span>
+          </div>
+        </div>
+        <div>
+          <span class="block text-sm font-extrabold tracking-wide text-white">PMR G-FORCE</span>
+          <span class="block text-[11px] text-rose-200/80">SMA Unggul Garuda Konawe Selatan</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+        <a href="#beranda" class="hover:text-rose-400 transition">Beranda</a>
+        <a href="#profil" class="hover:text-rose-400 transition">Profil &amp; Tri Bakti</a>
+        <a href="#papan-info" class="hover:text-rose-400 transition">Info &amp; Logistik</a>
+        <a href="#kirim-data" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold transition">
+          Input Data
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Beranda / Hero -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+    <section id="beranda" class="glass-card rounded-3xl p-7 sm:p-12 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-3xl space-y-5">
+          <!-- Dua Logo di Bagian Beranda -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/95 p-1.5 flex items-center justify-center shadow-lg overflow-hidden">
+              <img
+                src="https://smaunggulgaruda.kemdiktisaintek.go.id/img/logo-sma-unggul.png"
+                data-fallback="./logo-sekolah.png"
+                alt="Logo SMA Unggul Garuda Konawe Selatan"
+                class="w-full h-full object-contain"
+                onerror="if (this.dataset.fallback && this.src !== new URL(this.dataset.fallback, location.href).href) { this.src = this.dataset.fallback; } else { this.style.display='none'; this.nextElementSibling.style.display='flex'; }"
+              />
+              <span class="hidden w-full h-full items-center justify-center text-xs font-extrabold text-slate-800">SUG</span>
+            </div>
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/95 p-1.5 flex items-center justify-center shadow-lg overflow-hidden">
+              <img
+                src="https://pmiacehbesar.com/images/logopmi.png"
+                data-fallback="./logo-pmr.png"
+                alt="Logo PMR G-FORCE"
+                class="w-full h-full object-contain"
+                onerror="if (this.dataset.fallback && this.src !== new URL(this.dataset.fallback, location.href).href) { this.src = this.dataset.fallback; } else { this.style.display='none'; this.nextElementSibling.style.display='flex'; }"
+              />
+              <span class="hidden w-full h-full items-center justify-center text-2xl font-extrabold text-rose-600">+</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-200 text-xs font-semibold tracking-wide">
+              <span>PALANG MERAH REMAJA • KONAWE SELATAN</span>
+            </div>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white">
+            Selamat Datang di Portal Ekstrakurikuler PMR SMA Unggul Garuda
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200/90 leading-relaxed">
+            Pusat informasi kegiatan, pengumuman, jadwal latihan, serta pencatatan inventaris dan kas
+            <strong>PMR G-FORCE</strong> di <strong>SMA Unggul Garuda Konawe Selatan</strong> secara
+            <em>real-time</em>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#papan-info" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm shadow-lg shadow-rose-600/30 transition">
+              Lihat Pengumuman &amp; Data
+            </a>
+            <a href="#kirim-data" class="px-5 py-3 rounded-xl glass-light hover:bg-white/15 text-white font-semibold text-sm transition">
+              Tambah Catatan Baru
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Koneksi Firestore -->
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-300">
+        <div class="flex items-center gap-2">
+          <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="status-text">Menghubungkan ke Firestore (g-force-konsel)...</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <label for="bg-opacity-range" class="text-slate-300">Kegelapan Latar:</label>
+          <input id="bg-opacity-range" type="range" min="35" max="90" value="72" class="w-24 accent-rose-500 cursor-pointer" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Profil & Tri Bakti -->
+    <section id="profil" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="glass-card rounded-2xl p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-rose-400">Tri Bakti PMR • 01</p>
+        <h2 class="text-lg font-bold text-white mt-1">Keterampilan Hidup Sehat</h2>
+        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+          Membiasakan pola hidup bersih, sehat, pertolongan pertama, kesehatan remaja, serta kepedulian donor darah.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-rose-400">Tri Bakti PMR • 02</p>
+        <h2 class="text-lg font-bold text-white mt-1">Berkarya &amp; Berbakti</h2>
+        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+          Melayani sesama, siaga bencana, serta mendukung kegiatan kemanusiaan di lingkungan sekolah dan masyarakat Konawe Selatan.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-rose-400">Tri Bakti PMR • 03</p>
+        <h2 class="text-lg font-bold text-white mt-1">Persahabatan &amp; Kepemimpinan</h2>
+        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+          Membangun karakter kepemimpinan, kerja sama tim, dan jejaring persahabatan lintas unit maupun daerah.
+        </p>
+      </div>
+    </section>
+
+    <!-- Papan Data Real-Time Firestore -->
+    <section id="papan-info" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Papan Informasi &amp; Catatan Unit</h2>
+          <p class="text-sm text-slate-300">Data tersinkronisasi otomatis dengan koleksi <code class="text-rose-300">portal_pmr_gforce</code> di Firestore.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white">
+            Semua
+          </button>
+          <button type="button" data-filter="pengumuman" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold glass-light text-slate-200 hover:bg-white/15">
+            Pengumuman
+          </button>
+          <button type="button" data-filter="inventaris" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold glass-light text-slate-200 hover:bg-white/15">
+            Inventaris
+          </button>
+          <button type="button" data-filter="keuangan" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold glass-light text-slate-200 hover:bg-white/15">
+            Keuangan
+          </button>
+        </div>
+      </div>
+
+      <div id="items-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-light rounded-2xl p-5 text-sm text-slate-300">
+          Memuat data portal...
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Input Data -->
+    <section id="kirim-data" class="glass-card rounded-3xl p-6 sm:p-8">
+      <h2 class="text-2xl font-bold text-white">Tambah Pengumuman / Catatan</h2>
+      <p class="text-sm text-slate-300 mt-1">
+        Isi formulir di bawah untuk mengirim data baru ke proyek Firestore <code class="text-rose-300">g-force-konsel</code>.
+      </p>
+
+      <form id="pmr-form" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="kategori" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Kategori
+          </label>
+          <select id="kategori" name="kategori" required class="w-full rounded-xl bg-slate-900/80 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500">
+            <option value="pengumuman">Pengumuman &amp; Jadwal</option>
+            <option value="inventaris">Inventaris / Perlengkapan</option>
+            <option value="keuangan">Kas / Keuangan</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="judul" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Judul / Nama Item
+          </label>
+          <input id="judul" name="judul" type="text" required placeholder="Contoh: Latihan Pertolongan Pertama" class="w-full rounded-xl bg-slate-900/80 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-rose-500" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="detail" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Keterangan / Nominal / Jumlah
+          </label>
+          <textarea id="detail" name="detail" rows="3" required placeholder="Contoh: Sabtu pukul 15.30 WITA di lapangan sekolah, bawa bidai &amp; kasa steril." class="w-full rounded-xl bg-slate-900/80 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-rose-500"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 flex items-center justify-between gap-4 pt-2">
+          <span id="form-feedback" class="text-xs text-slate-300"></span>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm transition">
+            Simpan ke Firestore
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-300/80">
+    Portal PMR G-FORCE • SMA Unggul Garuda Konawe Selatan
+  </footer>
+
+  <script>
+    const rangeInput = document.getElementById("bg-opacity-range");
+    if (rangeInput) {
+      rangeInput.addEventListener("input", (e) => {
+        const alpha = Number(e.target.value) / 100;
+        const secondaryAlpha = Math.min(0.95, alpha + 0.08);
+        document.body.style.backgroundImage = `
+          linear-gradient(135deg, rgba(15, 23, 42, ${alpha}) 0%, rgba(127, 29, 29, ${(alpha * 0.72).toFixed(2)}) 55%, rgba(15, 23, 42, ${secondaryAlpha.toFixed(2)}) 100%),
+          var(--bg-image)
+        `;
+      });
+    }
+  </script>
+
+  <!-- Integrasi Firebase Firestore untuk proyek g-force-konsel -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    // Ganti nilai di bawah ini dengan firebaseConfig asli proyek g-force-konsel Anda
+    const firebaseConfig = {
+      apiKey: "ISI_API_KEY_ANDA",
+      authDomain: "g-force-konsel.firebaseapp.com",
+      projectId: "g-force-konsel",
+      storageBucket: "g-force-konsel.firebasestorage.app",
+      messagingSenderId: "ISI_SENDER_ID_ANDA",
+      appId: "ISI_APP_ID_ANDA"
+    };
+
+    const statusDot = document.getElementById("status-dot");
+    const statusText = document.getElementById("status-text");
+    const itemsList = document.getElementById("items-list");
+    const form = document.getElementById("pmr-form");
+    const feedback = document.getElementById("form-feedback");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    let activeFilter = "all";
+    let allItems = [];
+
+    const fallbackItems = [
+      {
+        id: "demo-1",
+        kategori: "pengumuman",
+        judul: "Selamat Datang di Portal Ekstrakurikuler PMR SMA Unggul Garuda",
+        detail: "Portal resmi PMR G-FORCE untuk koordinasi latihan, Tri Bakti PMR, logistik, dan informasi kegiatan."
+      },
+      {
+        id: "demo-2",
+        kategori: "inventaris",
+        judul: "Tas P3K & Perlengkapan Pertolongan Pertama",
+        detail: "Cek kelengkapan kasa steril, perban elastis, alkohol/antiseptik, dan bidai sebelum kegiatan."
+      }
+    ];
+
+    function renderItems() {
+      const source = allItems.length > 0 ? allItems : fallbackItems;
+      const filtered = activeFilter === "all"
+        ? source
+        : source.filter((item) => item.kategori === activeFilter);
+
+      if (filtered.length === 0) {
+        itemsList.innerHTML = `<div class="glass-light rounded-2xl p-5 text-sm text-slate-300 md:col-span-2">Belum ada data pada kategori ini.</div>`;
+        return;
+      }
+
+      itemsList.innerHTML = filtered.map((item) => {
+        const badgeLabel = item.kategori === "keuangan"
+          ? "Keuangan"
+          : item.kategori === "inventaris"
+          ? "Inventaris"
+          : "Pengumuman";
+
+        return `
+          <article class="glass-light rounded-2xl p-5 space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-200 border border-rose-400/25">
+              ${badgeLabel}
+            </span>
+            <h3 class="text-base font-bold text-white">${escapeHtml(item.judul || "")}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(item.detail || "")}</p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          b.className = b === btn
+            ? "filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white"
+            : "filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold glass-light text-slate-200 hover:bg-white/15";
+        });
+        renderItems();
+      });
+    });
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const colRef = collection(db, "portal_pmr_gforce");
+      const q = query(colRef, orderBy("createdAt", "desc"));
+
+      onSnapshot(
+        q,
+        (snapshot) => {
+          allItems = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+          statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+          statusText.textContent = "Terhubung real-time ke Firestore (g-force-konsel)";
+          renderItems();
+        },
+        (error) => {
+          statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+          statusText.textContent = "Mode pratinjau lokal (cek firebaseConfig / Firestore Rules)";
+          renderItems();
+          console.warn("Firestore listener:", error);
+        }
+      );
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const kategori = form.kategori.value;
+        const judul = form.judul.value.trim();
+        const detail = form.detail.value.trim();
+        if (!judul || !detail) return;
+
+        feedback.textContent = "Menyimpan data...";
+        try {
+          await addDoc(colRef, {
+            kategori,
+            judul,
+            detail,
+            createdAt: serverTimestamp()
+          });
+          form.reset();
+          feedback.textContent = "Data berhasil disimpan ke Firestore!";
+        } catch (err) {
+          feedback.textContent = "Gagal menyimpan ke Firestore. Pastikan firebaseConfig dan Rules sudah sesuai.";
+          console.error(err);
+        }
+      });
+    } catch (e) {
+      statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+      statusText.textContent = "Menunggu konfigurasi Firebase aktif";
+      renderItems();
+    }
+  </script>
+</body>
+</html>
